@@ -8,4 +8,5 @@ zephyr_library_include_directories(src/BSP)
 target_sources(app PRIVATE
     src/BSP/UART.c;
     src/BSP/IO.c
+    src/BSP/Encoder.c
 )
