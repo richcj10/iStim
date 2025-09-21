@@ -103,6 +103,7 @@
 		sw1 = &button1;
 		sw2 = &button2;
 		watchdog0 = &wdt0;
+		encoder = &qdec0;
 	};
 };
 
@@ -124,6 +125,19 @@
 
 &gpio1 {
 	status = "okay";
+};
+
+&qdec0 {
+    compatible = "nordic,nrf-qdec";
+    status = "okay";
+    /* Pin muxing via pinctrl */
+    pinctrl-0 = <&qdec0_default>;
+    pinctrl-names = "default";
+	led-pre = <0>;
+    /* Mechanical encoder parameters */
+    steps = <24>;                     /* detents per revolution */
+    //nordic,period = "SAMPLEPER_1024US";  /* sampling period */
+    enable-pin = <0xFFFFFFFF>;        /* disconnected / not used */
 };
 
 &uart0 {

@@ -7,6 +7,11 @@
 #include "BSP/IO.h"
 #include <stdio.h>
 #include <zephyr/kernel.h>
+#include <zephyr/device.h>
+#include <zephyr/devicetree.h>
+#include <zephyr/drivers/sensor.h>
+
+static const struct device *qdec;
 
 /* 1000 msec = 1 sec */
 #define SLEEP_TIME_MS   250
@@ -20,11 +25,17 @@
  */
 //static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(FIVEVOLTEN, gpios);
 
-
 int main(void)
 {
 	InitIO();
 	SetupUart();
+
+    qdec = DEVICE_DT_GET(DT_ALIAS(encoder));
+    if (!device_is_ready(qdec)) {
+        printf("qdec0 not ready");
+        return;
+    }
+    printf("QDEC ready");
 /* 	int ret;
 	bool led_state = true;
 
@@ -32,25 +43,26 @@ int main(void)
 		return 0;
 	}
 
+	
+
 	ret = gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE);
 	if (ret < 0) {
 		return 0;
 	} */
 	printf("While 1 Loop!\n");
 	while (1) {
-/* 		ret = gpio_pin_toggle_dt(&led);
-		if (ret < 0) {
-			return 0;
-		}
-			
-
-		led_state = !led_state;
-		printf("LED state: %s\n", led_state ? "ON" : "OFF"); */
+       if (sensor_sample_fetch(qdec) == 0) {
+            struct sensor_value rot; /* degrees unless the driver returns raw */
+            if (sensor_channel_get(qdec, SENSOR_CHAN_ROTATION, &rot) == 0) {
+                /* rot.val1 = whole degrees, rot.val2 = microdegrees */
+                printf("Rotation: %d.%06d deg\n", rot.val1, rot.val2);
+            }
+        }
 
 		if(ReadTrigger()){
 			printf("Trigger Pressed!\n");
 		}
-		if(ReadSwitch1()){
+		if(ReadSwitch1()){/*  */
 			printf("SW1 Pressed!\n");
 		}
 		if(ReadSwitch2()){
