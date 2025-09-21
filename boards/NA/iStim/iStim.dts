@@ -135,7 +135,7 @@
     pinctrl-names = "default";
 	led-pre = <0>;
     /* Mechanical encoder parameters */
-    steps = <24>;                     /* detents per revolution */
+    steps = <96>;                     /* detents per revolution *4 */ 
     //nordic,period = "SAMPLEPER_1024US";  /* sampling period */
     enable-pin = <0xFFFFFFFF>;        /* disconnected / not used */
 };
