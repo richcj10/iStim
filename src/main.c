@@ -9,7 +9,7 @@
 #include <zephyr/kernel.h>
 
 /* 1000 msec = 1 sec */
-#define SLEEP_TIME_MS   1000
+#define SLEEP_TIME_MS   250
 
 /* The devicetree node identifier for the "led0" alias. */
 //#define FIVEVOLTEN DT_ALIAS(fivevoltboost)
@@ -36,17 +36,28 @@ int main(void)
 	if (ret < 0) {
 		return 0;
 	} */
-
+	printf("While 1 Loop!\n");
 	while (1) {
 /* 		ret = gpio_pin_toggle_dt(&led);
 		if (ret < 0) {
 			return 0;
 		}
+			
 
 		led_state = !led_state;
 		printf("LED state: %s\n", led_state ? "ON" : "OFF"); */
+
+		if(ReadTrigger()){
+			printf("Trigger Pressed!\n");
+		}
+		if(ReadSwitch1()){
+			printf("SW1 Pressed!\n");
+		}
+		if(ReadSwitch2()){
+			printf("SW2 Pressed!\n");
+		}
 		k_msleep(SLEEP_TIME_MS);
-		SendData();
+		//SendData();
 	}
 	return 0;
 }

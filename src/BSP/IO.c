@@ -26,6 +26,9 @@ const struct gpio_dt_spec ScreenReset = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, SCREE
 const struct gpio_dt_spec BoostEn = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, BOOST_EN_GPIOS); */
 
 void InitIO(){
+    gpio_pin_configure_dt(&Trg, GPIO_INPUT);
+    gpio_pin_configure_dt(&Sw1, GPIO_INPUT);
+    gpio_pin_configure_dt(&Sw2, GPIO_INPUT);
 /*     gpio_pin_configure_dt(&OutputKill, GPIO_OUTPUT_INACTIVE);
     gpio_pin_configure_dt(&FiveVoltEn, GPIO_OUTPUT_ACTIVE); // Turn on 5V boost converter Active High
     gpio_pin_configure_dt(&SnkEn1, GPIO_OUTPUT_INACTIVE);
@@ -44,15 +47,27 @@ void InitIO(){
 }
 
 char ReadTrigger(){
-    return gpio_pin_get_dt(&Trg);
+    if(gpio_pin_get_dt(&Trg) == 0){
+        return 0;
+    } else {
+        return 1;
+    }
 }
 
-char ReadUserSwitch1(){
-    return gpio_pin_get_dt(&Sw1);
+char ReadSwitch1(){
+    if(gpio_pin_get_dt(&Sw1) == 0){
+        return 1;
+    } else {
+        return 0;
+    }
 }
 
 char ReadSwitch2(){
-    return gpio_pin_get_dt(&Sw2);
+    if(gpio_pin_get_dt(&Sw2) == 0){
+        return 1;
+    } else {
+        return 0;
+    }
 }
 
 void Write5VEnable(char state){

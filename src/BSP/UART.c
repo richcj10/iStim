@@ -42,9 +42,7 @@ void SetupUart(){
 
 void SendData(){
     /* Example function to send data */
-    const uint8_t msg0[] = "Data from UART0\r\n";
-    const uint8_t msg1[] = "Data from UART1\r\n";
-    uart_tx(uart0, msg0, sizeof(msg0)-1, SYS_FOREVER_MS);
-    uart_tx(uart1, msg1, sizeof(msg1)-1, SYS_FOREVER_MS);
+    uart_tx(uart0, hello0, sizeof(hello0)-1, SYS_FOREVER_MS);
+    uart_tx(uart1, hello1, sizeof(hello1)-1, SYS_FOREVER_MS);
 }
 
