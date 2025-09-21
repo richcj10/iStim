@@ -1,0 +1,5 @@
+board:
+  name: iStim
+  vendor: NA
+  socs:
+    - name: nrf52833

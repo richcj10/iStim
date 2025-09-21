@@ -1,0 +1,10 @@
+identifier: iStim/nrf52833
+name: iStim Devic V1 
+vendor: NA
+type: mcu
+arch: arm
+ram: 128
+flash: 512
+toolchain:
+  - zephyr
+supported: []
