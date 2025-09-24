@@ -11,7 +11,8 @@
 #include <zephyr/kernel.h>
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>
-#include <zephyr/drivers/sensor.h>
+
+#include "Drivers/LIS2DU12.h"
 
 
 /* 1000 msec = 1 sec */
@@ -26,7 +27,7 @@ int main(void)
 	SetupUart();
 	InitEncoder();
 	InitI2C();
-
+	InitAcc();
 
 /* 	int ret;
 	bool led_state = true;
@@ -39,7 +40,6 @@ int main(void)
 		return 0;
 	} */
 	printf("While 1 Loop!\n");
-	int Addr = 0x18;
 	while (1) {
 		EncoderService();
 		if(ReadTrigger()){
