@@ -158,6 +158,13 @@
     pinctrl-names = "default", "sleep";
 };
 
+&i2c0 {
+    status = "okay";
+    clock-frequency = <I2C_BITRATE_STANDARD>;   /* 400 kHz (use I2C_BITRATE_STANDARD for 100 kHz) */
+    pinctrl-0 = <&i2c0_default>;
+    pinctrl-names = "default";
+};
+
 &spi1 {
 	status = "okay";
 	pinctrl-0 = <&spi1_def>;

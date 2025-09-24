@@ -9,4 +9,5 @@ target_sources(app PRIVATE
     src/BSP/UART.c;
     src/BSP/IO.c
     src/BSP/Encoder.c
+    src/BSP/I2C.c
 )

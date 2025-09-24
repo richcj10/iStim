@@ -10,10 +10,10 @@ int encoder_position = 0;
 void InitEncoder(){
     qdec = DEVICE_DT_GET(DT_ALIAS(encoder));
     if (!device_is_ready(qdec)) {
-        printf("qdec0 not ready");
+        //printf("qdec0 not ready");
         return;
     }
-    printf("QDEC ready");
+    //printf("QDEC ready");
     encoder_position = 0;
 }
 
