@@ -1,0 +1,13 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		
+		{
+			"type": "nrf-connect",
+			"request": "launch",
+			"name": "Launch iStim",
+			"config": "${workspaceFolder}/build_1/iStim",
+			"runToEntryPoint": "main"
+		}
+	]
+}

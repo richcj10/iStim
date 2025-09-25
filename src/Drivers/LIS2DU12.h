@@ -69,7 +69,7 @@ LIS2DU12_BW_ODR_16 = 3, // ODR/16 (ODR >= 50 Hz)
 } lis2du12_bw_t;
 
 void InitAcc();
-static inline int lis2du12_config(lis2du12_odr_t odr, lis2du12_bw_t bw, lis2du12_fs_t fs);
-static inline int lis2du12_read_xyz_mg(lis2du12_fs_t fs, float *x_mg, float *y_mg, float *z_mg);
+int lis2du12_config(lis2du12_odr_t odr, lis2du12_bw_t bw, lis2du12_fs_t fs);
+int lis2du12_read_xyz_mg(lis2du12_fs_t fs, float *x_mg, float *y_mg, float *z_mg);
 
 #endif // LIS2DU12_H

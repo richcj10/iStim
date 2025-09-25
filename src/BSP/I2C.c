@@ -18,7 +18,7 @@ void InitI2C(){
 /* --- 8-bit register: burst read --- */
 int i2c_read_reg8(int addr, char reg, char *buf, char len){
     /* Write the register pointer, then read 'len' bytes */
-    return i2c_write_read(i2c_dev, addr, &reg, 1, &buf, len);
+    return i2c_write_read(i2c_dev, addr, &reg, 1, buf, len);
 }
 
 /* --- 8-bit register: burst write --- */

@@ -16,7 +16,7 @@
 
 
 /* 1000 msec = 1 sec */
-#define SLEEP_TIME_MS   10 
+#define SLEEP_TIME_MS   1000 
 
 /* The devicetree node identifier for the "led0" alias. */
 //#define FIVEVOLTEN DT_ALIAS(fivevoltboost)
@@ -27,7 +27,11 @@ int main(void)
 	SetupUart();
 	InitEncoder();
 	InitI2C();
+	k_msleep(SLEEP_TIME_MS);
+	k_msleep(SLEEP_TIME_MS);
+	k_msleep(SLEEP_TIME_MS);
 	InitAcc();
+	InitstUSB4500();
 
 /* 	int ret;
 	bool led_state = true;
@@ -39,9 +43,12 @@ int main(void)
 	if (ret < 0) {
 		return 0;
 	} */
+	//float x, y, z;
 	printf("While 1 Loop!\n");
 	while (1) {
 		EncoderService();
+		//lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
+		//printf("Accel: %0.2f %0.2f %0.2f mg\n", x, y, z);
 		if(ReadTrigger()){
 			printf("Trigger Pressed!\n");
 			printf("Encoder Pos: %d\n", GetEncoderPosition());
