@@ -7,13 +7,14 @@ float lis2du12_mg_per_lsb(lis2du12_fs_t fs);
 
 void InitAcc(){
     char data[2];
-    i2c_read_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_WHO_AM_I, &data, 1); // WHO_AM_I register
-    if(LIS2DU12_WHOAMI_VAL == LIS2DU12_WHOAMI_VAL){
+    i2c_read_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_WHO_AM_I, data, 1); // WHO_AM_I register
+    if(data[0] == LIS2DU12_WHOAMI_VAL){
         printf("LIS2DU12 Detected!\n");
         lis2du12_config(LIS2DU12_ODR_100, LIS2DU12_BW_ODR_2, LIS2DU12_FS_2G);
     } else {
         printf("No LIS2DU12 Detected!\n");
         printf("Data: %02x\n", data[0]);
+        //lis2du12_config(LIS2DU12_ODR_100, LIS2DU12_BW_ODR_2, LIS2DU12_FS_2G);
     }
 }
 

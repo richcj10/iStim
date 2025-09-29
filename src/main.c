@@ -16,7 +16,7 @@
 
 
 /* 1000 msec = 1 sec */
-#define SLEEP_TIME_MS   1000 
+#define SLEEP_TIME_MS   500
 
 /* The devicetree node identifier for the "led0" alias. */
 //#define FIVEVOLTEN DT_ALIAS(fivevoltboost)
@@ -32,6 +32,8 @@ int main(void)
 	k_msleep(SLEEP_TIME_MS);
 	InitAcc();
 	InitstUSB4500();
+	k_msleep(50);
+	STUSB4500Config();
 
 /* 	int ret;
 	bool led_state = true;
@@ -61,6 +63,7 @@ int main(void)
 		}
 		k_msleep(SLEEP_TIME_MS);
 		//SendData();
+		STUSB450Debug();
 	}
 	return 0;
 }

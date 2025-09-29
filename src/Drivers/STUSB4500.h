@@ -3,7 +3,7 @@
 
 /* Default 7-bit I2C address */
 #ifndef STUSB4500_I2C_ADDR
-#define STUSB4500_I2C_ADDR 0x28
+#define STUSB4500_I2C_ADDR 0x2B
 #endif
 
 /* ---- Key registers (subset) ---- */
@@ -47,44 +47,64 @@
 #define STUSB_REG_DEVICE_ID             0x2F   /* ..BLOCK Base + 0x2F */
 #define STUSB_DEVICE_ID                 0x25
 
+/* FTP / NVM control */
+#define FTP_CUST_PASSWORD_REG           0x95
+#define FTP_CUST_PASSWORD               0x47
 
-/* Initialize per UM2650 “How to initialize”.
- * - Clears sticky alerts (reads status windows)
- * - Optionally unmasks a sane default alert set (if mask != NULL, 1=masked)
- */
-int InitstUSB4500(); /*size 1 or NULL*/
 
-/* Read/clear alert status and key status windows. */
-int stusb4500_read_alerts( char *alert_status);
-int stusb4500_read_typec_status(char *port0, char *port1,
-                                char *mon0, char *mon1,
-                                char *cc);
+#define FTP_CTRL_0             0x96
+#define FTP_CUST_PWR           0x80 
+#define FTP_CUST_RST_N         0x40
+#define FTP_CUST_REQ           0x10
+#define FTP_CUST_SECT          0x07
+#define FTP_CTRL_1             0x97
+#define FTP_CUST_SER           0xF8
+#define FTP_CUST_OPCODE        0x07
+#define RW_BUFFER              0x53
+#define TX_HEADER_LOW          0x51
+#define PD_COMMAND_CTRL        0x1A
+#define DPM_PDO_NUMB           0x70
 
-/* Read PD protocol status and RDO (active contract). */
-int stusb4500_read_prt_status(char *prt_status);
-int stusb4500_read_rdo(long *rdo); /* returns 32-bit RDO value */
+#define READ                   0x00
+#define WRITE_PL               0x01
+#define WRITE_SER              0x02
+#define ERASE_SECTOR           0x05
+#define PROG_SECTOR            0x06
+#define SOFT_PROG_SECTOR       0x07
 
-/* Encode a fixed-supply Sink PDO from mV/mA and flags (per USB-PD). */
-long stusb4500_encode_fixed_snk_pdo(int mv, int ma,
-                                        char usb_comm_capable,
-                                        char typec_current /*0=def,1=def,2=1.5A@5V,3=3A@5V*/);
+#define SECTOR_0               0x01
+#define SECTOR_1               0x02
+#define SECTOR_2               0x04
+#define SECTOR_3               0x08
+#define SECTOR_4               0x10
 
-/* Write sink PDO (index 1..3). Will not renegotiate by itself. */
-int stusb4500_write_snk_pdo(char index, long pdo);
+#define MAX_CURRENT 5.0 //5A max current for PDOs
 
-/* Set number of valid PDOs (1..3). */
-int stusb4500_set_valid_pdo_count(char count);
 
-/* Force a PD re-negotiation by sending SOFT_RESET. */
-int stusb4500_soft_reset();
+void InitstUSB4500();
+void STUSB450Debug();
+void STUSB4500Config();
 
-/* Convenience: force 5V by limiting valid PDOs to 1, then soft-reset. */
-int stusb4500_force_5v();
+/*internal functions*/
+void stusb4500_setLowerVoltageLimit(char pdo_numb, char value);
+void stusb4500_setUpperVoltageLimit(char pdo_numb, char value);
+long stusb4500_readPDO(char pdo_numb);
+void stusb4500_writePDO(char pdo_numb, long pdoData);
 
-/* Optionally capture the latest received SRC PDOs from RX buffer.
- * Provide a buffer of at least 28 bytes (header + up to 7 data objects = 2 + 7*4).
- * Returns number of data objects parsed into src_pdos[] (max 7).
- */
-int stusb4500_read_source_caps(long *src_pdos, char *num_pdos);
+void stusb4500_setVoltage(char pdo_numb, float voltage);
+void stusb4500_setCurrent(char pdo_numb, double current);
+float stusb4500_getVoltage(char pdo_numb);
+float stusb4500_getCurrent(char pdo_numb);
+void stusb4500_setFlexCurrent(float value);
+
+void stusb4500setPdoNumber(char value);
+void stusb4500_setUsbCommCapable(char value);
+void stusb4500_setPowerAbove5vOnly(char value);
+void stusb4500_write(char defaultVals);
+char stusb4500_CUST_EnterWriteMode(unsigned char ErasedSector);
+char CUST_WriteSector(char SectorNumber, char* Data);
+char CUST_ExitTestMode(void);
+void stusb4500_softReset(void);
+
 
 #endif
