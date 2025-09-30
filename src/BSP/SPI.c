@@ -46,7 +46,7 @@ int InitSPI(void)
 }
 
 /* Example xfer */
-int myspi_txrx(const void *tx, size_t tx_len, void *rx, size_t rx_len)
+int myspi_txrx(const void *tx, unsigned char tx_len, void *rx, unsigned char rx_len)
 {
     const struct spi_buf txb[] = {
         { .buf = (void*)tx, .len = tx_len },
@@ -63,7 +63,7 @@ int myspi_txrx(const void *tx, size_t tx_len, void *rx, size_t rx_len)
 }
 
 /* Example write */
-int myspi_write(const void *tx, size_t tx_len)
+int myspi_write(const void *tx, unsigned char tx_len)
 {
     const struct spi_buf txb[] = {
         { .buf = (void*)tx, .len = tx_len },

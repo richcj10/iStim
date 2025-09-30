@@ -4,7 +4,7 @@
 
 // Initialize the LT125S driver
 void LT125S_Init(void){
-
+    WriteDacLoad(1);
 }
 
 // Set output value (example function, adjust as needed)
@@ -13,8 +13,7 @@ void LT125S_SetOutput(unsigned int value){
     tx[0] = (value >> 8) & 0xFF; // High byte
     tx[1] = value & 0xFF;        // Low byte
 
-    int ret = myspi_write_c((const char *)tx, sizeof(tx));
-/*     if (ret) {
-        LOG_ERR("SPI write failed: %d", ret);
-    } */
+    int ret = myspi_write((const char *)tx, 2);
+    WriteDacLoad(0);
+    WriteDacLoad(1);
 }

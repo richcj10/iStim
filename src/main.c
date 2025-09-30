@@ -16,7 +16,7 @@
 
 
 /* 1000 msec = 1 sec */
-#define SLEEP_TIME_MS   5000
+#define SLEEP_TIME_MS 100
 
 /* The devicetree node identifier for the "led0" alias. */
 //#define FIVEVOLTEN DT_ALIAS(fivevoltboost)
@@ -32,6 +32,9 @@ int main(void)
 	InitstUSB4500();
 	k_msleep(50);
 	STUSB4500Config();
+	k_msleep(50);
+	LT125S_Init();
+	LT125S_SetOutput(0x0000); // 0V output
 
 /* 	int ret;
 	bool led_state = true;
@@ -45,6 +48,7 @@ int main(void)
 	} */
 	//float x, y, z;
 	printf("While 1 Loop!\n");
+	int k = 0;
 	while (1) {
 		EncoderService();
 		//lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
@@ -62,6 +66,11 @@ int main(void)
 		k_msleep(SLEEP_TIME_MS);
 		//SendData();
 		STUSB450Debug();
+		LT125S_SetOutput(k); // 0V output
+		k++;
+		if(k > 4095){
+			k = 0;
+		}
 	}
 	return 0;
 }

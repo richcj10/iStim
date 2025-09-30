@@ -7,13 +7,13 @@ static const struct gpio_dt_spec Trg = GPIO_DT_SPEC_GET(DT_ALIAS(trigger), gpios
 static const struct gpio_dt_spec Sw1 = GPIO_DT_SPEC_GET(DT_ALIAS(sw1), gpios);
 static const struct gpio_dt_spec Sw2 = GPIO_DT_SPEC_GET(DT_ALIAS(sw2), gpios);  
 
-//#define ZEPHYR_USER_NODE DT_ALIAS(zephyr_user)
+#define ZU DT_PATH(zephyr_user)
 
 // const struct gpio_dt_spec OutputKill = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, OUTPUT_KILL_GPIOS);
 // const struct gpio_dt_spec FiveVoltEn = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, FIVE_VOLT_EN_GPIOS);
 // const struct gpio_dt_spec SnkEn1 = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, SNK_EN_1_GPIOS);
 // const struct gpio_dt_spec SnkEn2 = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, SNK_EN_2_GPIOS);
-//const struct gpio_dt_spec DacLoad = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, DAC_LOAD_GPIOS);
+static const struct gpio_dt_spec dac_load_gpio = GPIO_DT_SPEC_GET(ZU, dac_load_gpios);
 // const struct gpio_dt_spec ChgStat1 = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, CHG_STAT_1_GPIOS);
 // const struct gpio_dt_spec ChgStat2 = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, CHG_STAT_2_GPIOS);
 // const struct gpio_dt_spec UsbAttach = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, USB_ATTACH_GPIOS);
@@ -33,7 +33,7 @@ void InitIO(){
     // gpio_pin_configure_dt(&FiveVoltEn, GPIO_OUTPUT_ACTIVE); // Turn on 5V boost converter Active High
     // gpio_pin_configure_dt(&SnkEn1, GPIO_OUTPUT_INACTIVE);
     // gpio_pin_configure_dt(&SnkEn2, GPIO_OUTPUT_INACTIVE);
-    //gpio_pin_configure_dt(&DacLoad, GPIO_OUTPUT_INACTIVE);
+    gpio_pin_configure_dt(&dac_load_gpio, GPIO_OUTPUT_ACTIVE);
     // gpio_pin_configure_dt(&ChgStat1, GPIO_OUTPUT_INACTIVE);
     // gpio_pin_configure_dt(&ChgStat2, GPIO_OUTPUT_INACTIVE);
     // gpio_pin_configure_dt(&UsbAttach, GPIO_OUTPUT_INACTIVE);
@@ -87,11 +87,11 @@ void WriteBoostEnable(char state){
 }
 
 void WriteDacLoad(char state){
-/*     if(state){
-        gpio_pin_set_dt(&DacLoad, 1);
+     if(state){
+        gpio_pin_set_dt(&dac_load_gpio, 1);
     } else {
-        gpio_pin_set_dt(&DacLoad, 0);
-    } */
+        gpio_pin_set_dt(&dac_load_gpio, 0);
+    } 
 }
 
 void WriteScreenReset(char state){
