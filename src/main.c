@@ -16,7 +16,7 @@
 
 
 /* 1000 msec = 1 sec */
-#define SLEEP_TIME_MS   500
+#define SLEEP_TIME_MS   5000
 
 /* The devicetree node identifier for the "led0" alias. */
 //#define FIVEVOLTEN DT_ALIAS(fivevoltboost)
@@ -27,9 +27,7 @@ int main(void)
 	SetupUart();
 	InitEncoder();
 	InitI2C();
-	k_msleep(SLEEP_TIME_MS);
-	k_msleep(SLEEP_TIME_MS);
-	k_msleep(SLEEP_TIME_MS);
+	InitSPI();
 	InitAcc();
 	InitstUSB4500();
 	k_msleep(50);

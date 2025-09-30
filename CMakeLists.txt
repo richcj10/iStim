@@ -11,6 +11,8 @@ target_sources(app PRIVATE
     src/BSP/IO.c
     src/BSP/Encoder.c
     src/BSP/I2C.c
+    src/BSP/SPI.c
     src/Drivers/LIS2DU12.c
     src/Drivers/STUSB4500.c
+    src/Drivers/LT1257S.c
 )

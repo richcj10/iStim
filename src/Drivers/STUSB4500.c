@@ -33,18 +33,18 @@ void STUSB4500Config()
 
   //Set PDO2 to 9V/3A
   stusb4500_setVoltage(2, 9);
-  stusb4500_setCurrent(2, 1);
+  stusb4500_setCurrent(2, 2);
   stusb4500_setUpperVoltageLimit(2, 20); //Set OVP to 9.5V
   stusb4500_setLowerVoltageLimit(2, 20); //Set UVP to 8.5V
 
   //Set PDO3 to 12V/3A
   stusb4500_setVoltage(3, 9);
-  stusb4500_setCurrent(3, 1);
+  stusb4500_setCurrent(3, 2);
   stusb4500_setUpperVoltageLimit(3, 20); //Set OVP to 12.5V
   stusb4500_setLowerVoltageLimit(3, 20); //Set UVP to 11.5V
 
   //Set number of PDOs to 3
-  stusb4500_setUsbCommCapable(1);
+  //stusb4500_setUsbCommCapable(1);
   //stusb4500_setPowerAbove5vOnly(0); // if set true it will only charge w/ +9v, it will never work with a computer
   stusb4500setPdoNumber(3);
   //stusb4500_setFlexCurrent(2.0); //Set the flexible current to 3A
@@ -56,11 +56,11 @@ void STUSB4500Config()
 
 void STUSB450Debug(){
     //printf("PDO1 V: %f A: %f\n", stusb4500_getVoltage(1), stusb4500_getCurrent(1));
-    printf("PDO2 V: %f A: %f\n", stusb4500_getVoltage(2), stusb4500_getCurrent(2));
+    //printf("PDO2 V: %f A: %f\n", stusb4500_getVoltage(2), stusb4500_getCurrent(2));
     //printf("PDO3 V: %f A: %f\n", stusb4500_getVoltage(3), stusb4500_getCurrent(3));
-    stusb4500setPdoNumber(2);
-    stusb4500_setVoltage(2,9.0);
-    stusb4500_setCurrent(2,1);
+    //stusb4500setPdoNumber(2);
+    //stusb4500_setVoltage(2,9.0);
+    //stusb4500_setCurrent(2,1);
     //stusb4500_setVoltage(3,9.0);
     //stusb4500_setCurrent(3,2.0);
     stusb4500_softReset();
