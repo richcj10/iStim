@@ -11,6 +11,7 @@ static const struct gpio_dt_spec Sw2 = GPIO_DT_SPEC_GET(DT_ALIAS(sw2), gpios);
 
 // const struct gpio_dt_spec OutputKill = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, OUTPUT_KILL_GPIOS);
 // const struct gpio_dt_spec FiveVoltEn = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, FIVE_VOLT_EN_GPIOS);
+static const struct gpio_dt_spec FiveVoltEn = GPIO_DT_SPEC_GET(ZU, five_volt_en_gpios);
 // const struct gpio_dt_spec SnkEn1 = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, SNK_EN_1_GPIOS);
 // const struct gpio_dt_spec SnkEn2 = GPIO_DT_SPEC_GET(ZEPHYR_USER_NODE, SNK_EN_2_GPIOS);
 static const struct gpio_dt_spec dac_load_gpio = GPIO_DT_SPEC_GET(ZU, dac_load_gpios);
@@ -31,6 +32,7 @@ void InitIO(){
     gpio_pin_configure_dt(&Sw2, GPIO_INPUT);
     // gpio_pin_configure_dt(&OutputKill, GPIO_OUTPUT_INACTIVE);
     // gpio_pin_configure_dt(&FiveVoltEn, GPIO_OUTPUT_ACTIVE); // Turn on 5V boost converter Active High
+    gpio_pin_configure_dt(&FiveVoltEn, GPIO_OUTPUT_ACTIVE);
     // gpio_pin_configure_dt(&SnkEn1, GPIO_OUTPUT_INACTIVE);
     // gpio_pin_configure_dt(&SnkEn2, GPIO_OUTPUT_INACTIVE);
     gpio_pin_configure_dt(&dac_load_gpio, GPIO_OUTPUT_ACTIVE);
