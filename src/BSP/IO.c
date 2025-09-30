@@ -3,7 +3,7 @@
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>
 
-static const struct gpio_dt_spec Trg = GPIO_DT_SPEC_GET(DT_ALIAS(trigger), gpios);
+static const struct gpio_dt_spec TrgSW = GPIO_DT_SPEC_GET(DT_ALIAS(trigger), gpios);
 static const struct gpio_dt_spec Sw1 = GPIO_DT_SPEC_GET(DT_ALIAS(sw1), gpios);
 static const struct gpio_dt_spec Sw2 = GPIO_DT_SPEC_GET(DT_ALIAS(sw2), gpios);  
 
@@ -21,13 +21,12 @@ static const struct gpio_dt_spec DcInPg = GPIO_DT_SPEC_GET(ZU, dc_in_pg_gpios);
 static const struct gpio_dt_spec Trg = GPIO_DT_SPEC_GET(ZU, trg_gpios);
 static const struct gpio_dt_spec Rst = GPIO_DT_SPEC_GET(ZU, rst_gpios);
 static const struct gpio_dt_spec SrcEn1 = GPIO_DT_SPEC_GET(ZU, src_en1_gpios);
-
 static const struct gpio_dt_spec SrcEn2 = GPIO_DT_SPEC_GET(ZU, src_en2_gpios);
 static const struct gpio_dt_spec ScreenReset = GPIO_DT_SPEC_GET(ZU, screen_reset_gpios);
 static const struct gpio_dt_spec BoostEn = GPIO_DT_SPEC_GET(ZU, boost_en_gpios);
 
 void InitIO(){
-    gpio_pin_configure_dt(&Trg, GPIO_INPUT);
+    gpio_pin_configure_dt(&TrgSW, GPIO_INPUT);
     gpio_pin_configure_dt(&Sw1, GPIO_INPUT);
     gpio_pin_configure_dt(&Sw2, GPIO_INPUT);
     gpio_pin_configure_dt(&OutputKill, GPIO_OUTPUT_INACTIVE);
@@ -35,10 +34,10 @@ void InitIO(){
     gpio_pin_configure_dt(&SnkEn1, GPIO_OUTPUT_INACTIVE);
     gpio_pin_configure_dt(&SnkEn2, GPIO_OUTPUT_INACTIVE);
     gpio_pin_configure_dt(&dac_load_gpio, GPIO_OUTPUT_ACTIVE);
-    gpio_pin_configure_dt(&ChgStat1, GPIO_INPUT | GPIO_PULL_UP);
-    gpio_pin_configure_dt(&ChgStat2, GPIO_INPUT | GPIO_PULL_UP);
-    gpio_pin_configure_dt(&UsbAttach, GPIO_INPUT | GPIO_PULL_UP);
-    gpio_pin_configure_dt(&DcInPg, GPIO_INPUT | GPIO_PULL_UP);
+    gpio_pin_configure_dt(&ChgStat1, GPIO_INPUT | GPIO_PULL_UP); //Input with pullup - charger pulls low when charging
+    gpio_pin_configure_dt(&ChgStat2, GPIO_INPUT | GPIO_PULL_UP); //Input with pullup - charger pulls low when charging
+    gpio_pin_configure_dt(&UsbAttach, GPIO_INPUT | GPIO_PULL_UP); //Input with pullup - STUSB4500 pulls low when USB attached
+    gpio_pin_configure_dt(&DcInPg, GPIO_INPUT | GPIO_PULL_UP); //Input with pullup - U2 (LM73100) pulls low when DC power attached
     gpio_pin_configure_dt(&Trg, GPIO_OUTPUT_INACTIVE);
     gpio_pin_configure_dt(&Rst, GPIO_OUTPUT_INACTIVE);
     gpio_pin_configure_dt(&SrcEn1, GPIO_OUTPUT_INACTIVE);
@@ -48,7 +47,7 @@ void InitIO(){
 }
 
 char ReadTrigger(){
-    if(gpio_pin_get_dt(&Trg) == 0){
+    if(gpio_pin_get_dt(&TrgSW) == 0){
         return 0;
     } else {
         return 1;
