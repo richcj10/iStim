@@ -16,7 +16,7 @@
 
 
 /* 1000 msec = 1 sec */
-#define SLEEP_TIME_MS 10
+#define SLEEP_TIME_MS 1000
 
 /* The devicetree node identifier for the "led0" alias. */
 //#define FIVEVOLTEN DT_ALIAS(fivevoltboost)
@@ -30,41 +30,29 @@ int main(void)
 	InitSPI();
 	InitAcc();
 	InitstUSB4500();
-	k_msleep(50);
 	STUSB4500Config();
-	k_msleep(50);
 	LT125S_Init();
-	LT125S_SetOutput(0x0000); // 0V output
 
-/* 	int ret;
-	bool led_state = true;
-
-	if (!gpio_is_ready_dt(&led)) {
-		return 0;
-	}
-	ret = gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE);
-	if (ret < 0) {
-		return 0;
-	} */
-	//float x, y, z;
+	WriteScreenReset(0); // Release display from RESET
 	printf("While 1 Loop!\n");
 	int k = 0;
+	float x, y, z;
 	while (1) {
-		//EncoderService();
-		//lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
-		//printf("Accel: %0.2f %0.2f %0.2f mg\n", x, y, z);
+		EncoderService();
+		lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
+		printf("Accel: %0.2f %0.2f %0.2f mg\n", x, y, z);
 		if(ReadTrigger()){
 			printf("Trigger Pressed!\n");
 			printf("Encoder Pos: %d\n", GetEncoderPosition());
 		}
-		if(ReadSwitch1()){/*  */
+		if(ReadSwitch1()){
 			printf("SW1 Pressed!\n");
 		}
 		if(ReadSwitch2()){
 			printf("SW2 Pressed!\n");
 		}
 		k_msleep(SLEEP_TIME_MS);
-		//SendData();
+		SendData();
 		//STUSB450Debug();
 		printf("K = %d!\n", k);
 		LT125S_SetOutput(k); // 0V output

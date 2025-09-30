@@ -5,6 +5,7 @@
 
 // Initialize the LT125S driver
 void LT125S_Init(void){
+    LT125S_SetOutput(0x0000); // 0V output
     WriteDacLoad(1);
 }
 
