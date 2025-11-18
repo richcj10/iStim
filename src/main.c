@@ -29,7 +29,7 @@ int main(void)
 	InitI2C();
 	InitSPI();
 	InitAcc();
-	InitstUSB4500();
+	//InitstUSB4500();
 	STUSB4500Config();
 	LT125S_Init();
 
