@@ -1,0 +1,2 @@
+# Load board Kconfig descriptions.
+osource "C:/Repo/Nrf52/iStim/boards/NA/iStim/Kconfig.iStim"

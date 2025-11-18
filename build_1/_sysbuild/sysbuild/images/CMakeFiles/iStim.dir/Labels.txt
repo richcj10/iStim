@@ -1,0 +1,13 @@
+# Target labels
+ iStim
+# Source files and their labels
+C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/CMakeFiles/iStim
+C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/CMakeFiles/iStim.rule
+C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/CMakeFiles/iStim-complete.rule
+C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-build.rule
+C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-configure.rule
+C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-download.rule
+C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-install.rule
+C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-mkdir.rule
+C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-patch.rule
+C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-update.rule

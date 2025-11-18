@@ -1,0 +1,7 @@
+default: iStim
+build_dir: C:/Repo/Nrf52/iStim/build_1
+domains:
+  - name: iStim
+    build_dir: C:/Repo/Nrf52/iStim/build_1/iStim
+flash_order:
+  - iStim

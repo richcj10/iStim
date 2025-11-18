@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/CMakeFiles/iStim"
+		},
+		{
+			"file" : "C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/CMakeFiles/iStim.rule"
+		},
+		{
+			"file" : "C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/CMakeFiles/iStim-complete.rule"
+		},
+		{
+			"file" : "C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-build.rule"
+		},
+		{
+			"file" : "C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-configure.rule"
+		},
+		{
+			"file" : "C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-download.rule"
+		},
+		{
+			"file" : "C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-install.rule"
+		},
+		{
+			"file" : "C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-mkdir.rule"
+		},
+		{
+			"file" : "C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-patch.rule"
+		},
+		{
+			"file" : "C:/Repo/Nrf52/iStim/build_1/_sysbuild/sysbuild/images/iStim-prefix/src/iStim-stamp/iStim-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"iStim"
+		],
+		"name" : "iStim"
+	}
+}

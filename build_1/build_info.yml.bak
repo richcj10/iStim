@@ -1,0 +1,22 @@
+cmake:
+  board:
+    name: 'iStim'
+    path:
+     - 'C:/Repo/Nrf52/iStim/boards/NA/iStim'
+    qualifiers: 'nrf52833'
+    revision: ''
+  images:
+   - name: 'iStim'
+     source-dir: 'C:/Repo/Nrf52/iStim'
+     type: 'MAIN'
+  kconfig:
+    files:
+     - 'C:/Repo/Nrf52/iStim/build_1/_sysbuild/empty.conf'
+     - 'C:/Repo/Nrf52/iStim/build_1/_sysbuild/empty.conf'
+    user-files:
+     - 'C:/Repo/Nrf52/iStim/build_1/_sysbuild/empty.conf'
+version: '0.1.0'
+west:
+  command: 'C:\ncs\toolchains\b8b84efebd\opt\bin\Scripts\west build --build-dir c:/Repo/Nrf52/iStim/build_1 c:/Repo/Nrf52/iStim --pristine --board iStim/nrf52833 --sysbuild -- -DCONFIG_DEBUG_OPTIMIZATIONS=y -DCONFIG_DEBUG_THREAD_INFO=y -DBOARD_ROOT=c:/repo/nrf52/istim'
+  topdir: 'c:\ncs\v3.1.0'
+  version: '1.4.0'
