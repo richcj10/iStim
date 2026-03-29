@@ -298,10 +298,10 @@ void STUSB450Debug(void)
 {
     printf("STUSB4500 Debug Info:\n");
     printf("  PDO Count: %d\n", stusb4500_getPdoNumber());
-    printf("  PDO1: %.1fV @ %.2fA\n", stusb4500_getVoltage(1), stusb4500_getCurrent(1));
-    printf("  PDO2: %.1fV @ %.2fA\n", stusb4500_getVoltage(2), stusb4500_getCurrent(2));
-    printf("  PDO3: %.1fV @ %.2fA\n", stusb4500_getVoltage(3), stusb4500_getCurrent(3));
-    printf("  Flex Current: %.2fA\n", stusb4500_getFlexCurrent());
+    printf("  PDO1: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(1), (double)stusb4500_getCurrent(1));
+    printf("  PDO2: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(2), (double)stusb4500_getCurrent(2));
+    printf("  PDO3: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(3), (double)stusb4500_getCurrent(3));
+    printf("  Flex Current: %.2fA\n", (double)stusb4500_getFlexCurrent());
     
     stusb4500_softReset();
 }

@@ -77,6 +77,8 @@ bool max17049_isVoltageAlert(void);
 bool max17049_isSOCAlert(void);
 bool max17049_isTemperatureAlert(void);
 bool max17049_isBatteryLow(void);
+bool max17049_isBatteryHealthy(void);
+uint8_t max17049_getHealthPercentage(void);
 
 /* Compensation and configuration */
 void max17049_setRCOMP(uint8_t rcomp);
@@ -89,3 +91,5 @@ uint8_t max17049_getMode(void);
 /* Low-level register access */
 uint16_t max17049_readRegister(uint8_t reg);
 void max17049_writeRegister(uint8_t reg, uint16_t data);
+
+#endif /* MAX17049_H */

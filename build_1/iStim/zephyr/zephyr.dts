@@ -4,31 +4,31 @@
 / {
 	#address-cells = < 0x1 >;                   /* in zephyr\dts\common\skeleton.dtsi:10 */
 	#size-cells = < 0x1 >;                      /* in zephyr\dts\common\skeleton.dtsi:11 */
-	model = "Nordic nRF52833 DK NRF52833";      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:66 */
-	compatible = "nordic,nrf52833-dk-nrf52820"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:67 */
+	model = "Nordic nRF52833 DK NRF52833";      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:69 */
+	compatible = "nordic,nrf52833-dk-nrf52820"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:70 */
 
 	/* node '/chosen' defined in zephyr\dts\common\skeleton.dtsi:12 */
 	chosen {
 		zephyr,bt-hci = &bt_hci_sdc;                 /* in zephyr\dts\arm\nordic\nrf52833.dtsi:14 */
 		zephyr,entropy = &rng;                       /* in zephyr\dts\arm\nordic\nrf52833.dtsi:15 */
 		zephyr,flash-controller = &flash_controller; /* in zephyr\dts\arm\nordic\nrf52833.dtsi:16 */
-		zephyr,sram = &sram0;                        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:75 */
-		zephyr,flash = &flash0;                      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:76 */
-		zephyr,code-partition = &slot0_partition;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:77 */
-		zephyr,console = &uart0;                     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:70 */
-		zephyr,shell-uart = &uart0;                  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:71 */
-		zephyr,uart-mcumgr = &uart0;                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:72 */
-		zephyr,bt-mon-uart = &uart0;                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:73 */
-		zephyr,bt-c2h-uart = &uart0;                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:74 */
+		zephyr,sram = &sram0;                        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:78 */
+		zephyr,flash = &flash0;                      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:79 */
+		zephyr,code-partition = &slot0_partition;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:80 */
+		zephyr,console = &uart0;                     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:73 */
+		zephyr,shell-uart = &uart0;                  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:74 */
+		zephyr,uart-mcumgr = &uart0;                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:75 */
+		zephyr,bt-mon-uart = &uart0;                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:76 */
+		zephyr,bt-c2h-uart = &uart0;                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:77 */
 	};
 
 	/* node '/aliases' defined in zephyr\dts\common\skeleton.dtsi:13 */
 	aliases {
-		trigger = &button0; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:104 */
-		sw1 = &button1;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:105 */
-		sw2 = &button2;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:106 */
-		watchdog0 = &wdt0;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:107 */
-		encoder = &qdec0;   /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:108 */
+		trigger = &button0; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:107 */
+		sw1 = &button1;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:108 */
+		sw2 = &button2;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:109 */
+		watchdog0 = &wdt0;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:110 */
+		encoder = &qdec0;   /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:111 */
 	};
 
 	/* node '/soc' defined in zephyr\dts\arm\armv7-m.dtsi:6 */
@@ -73,7 +73,7 @@
 			compatible = "nordic,nrf-uicr"; /* in zephyr\dts\arm\nordic\nrf52833.dtsi:56 */
 			reg = < 0x10001000 0x1000 >;    /* in zephyr\dts\arm\nordic\nrf52833.dtsi:57 */
 			status = "okay";                /* in zephyr\dts\arm\nordic\nrf52833.dtsi:58 */
-			gpio-as-nreset;                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:117 */
+			gpio-as-nreset;                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:120 */
 		};
 
 		/* node '/soc/memory@20000000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:61 */
@@ -122,7 +122,7 @@
 				compatible = "nordic,nrf5x-regulator"; /* in zephyr\dts\arm\nordic\nrf52833.dtsi:97 */
 				reg = < 0x40000578 0x1 >;              /* in zephyr\dts\arm\nordic\nrf52833.dtsi:98 */
 				regulator-name = "REG1";               /* in zephyr\dts\arm\nordic\nrf52833.dtsi:99 */
-				regulator-initial-mode = < 0x1 >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:113 */
+				regulator-initial-mode = < 0x1 >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:116 */
 			};
 
 			/* node '/soc/power@40000000/regulator@40000580' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:103 */
@@ -167,15 +167,15 @@
 
 		/* node '/soc/uart@40002000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:137 */
 		uart0: uart@40002000 {
-			compatible = "nordic,nrf-uarte"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:146 */
+			compatible = "nordic,nrf-uarte"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:149 */
 			reg = < 0x40002000 0x1000 >;     /* in zephyr\dts\arm\nordic\nrf52833.dtsi:141 */
 			interrupts = < 0x2 0x1 >;        /* in zephyr\dts\arm\nordic\nrf52833.dtsi:142 */
-			status = "okay";                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:147 */
-			current-speed = < 0x1c200 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:148 */
-			pinctrl-0 = < &uart0_default >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:149 */
-			pinctrl-1 = < &uart0_sleep >;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:150 */
+			status = "okay";                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:150 */
+			current-speed = < 0x1c200 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:151 */
+			pinctrl-0 = < &uart0_default >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:152 */
+			pinctrl-1 = < &uart0_sleep >;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:153 */
 			pinctrl-names = "default",
-			                "sleep";         /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:151 */
+			                "sleep";         /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:154 */
 		};
 
 		/* node '/soc/i2c@40003000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:146 */
@@ -186,11 +186,11 @@
 			reg = < 0x40003000 0x1000 >;    /* in zephyr\dts\arm\nordic\nrf52833.dtsi:157 */
 			interrupts = < 0x3 0x1 >;       /* in zephyr\dts\arm\nordic\nrf52833.dtsi:158 */
 			easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\arm\nordic\nrf52833.dtsi:159 */
-			status = "okay";                /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:164 */
+			status = "okay";                /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:158 */
 			zephyr,pm-device-runtime-auto;  /* in zephyr\dts\arm\nordic\nrf52833.dtsi:161 */
-			clock-frequency = < 0x186a0 >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:165 */
-			pinctrl-0 = < &i2c0_default >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:166 */
-			pinctrl-names = "default";      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:167 */
+			clock-frequency = < 0x186a0 >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:159 */
+			pinctrl-0 = < &i2c0_default >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:160 */
+			pinctrl-names = "default";      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:161 */
 		};
 
 		/* node '/soc/spi@40003000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:164 */
@@ -219,26 +219,26 @@
 
 		/* node '/soc/spi@40004000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:200 */
 		spi1: spi@40004000 {
-			compatible = "nordic,nrf-spim"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:171 */
+			compatible = "nordic,nrf-spim"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:165 */
 			#address-cells = < 0x1 >;       /* in zephyr\dts\arm\nordic\nrf52833.dtsi:209 */
 			#size-cells = < 0x0 >;          /* in zephyr\dts\arm\nordic\nrf52833.dtsi:210 */
 			reg = < 0x40004000 0x1000 >;    /* in zephyr\dts\arm\nordic\nrf52833.dtsi:211 */
 			interrupts = < 0x4 0x1 >;       /* in zephyr\dts\arm\nordic\nrf52833.dtsi:212 */
 			max-frequency = < 0x7a1200 >;   /* in zephyr\dts\arm\nordic\nrf52833.dtsi:213 */
 			easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\arm\nordic\nrf52833.dtsi:214 */
-			status = "okay";                /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:172 */
-			pinctrl-0 = < &spi1_def >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:173 */
-			pinctrl-1 = < &spi1_slp >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:174 */
+			status = "okay";                /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:166 */
+			pinctrl-0 = < &spi1_def >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:167 */
+			pinctrl-1 = < &spi1_slp >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:168 */
 			pinctrl-names = "default",
-			                "sleep";        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:175 */
+			                "sleep";        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:169 */
 
-			/* node '/soc/spi@40004000/myspi@0' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:178 */
+			/* node '/soc/spi@40004000/myspi@0' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:172 */
 			myspi: myspi@0 {
-				compatible = "zephyr,spi-device"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:179 */
-				reg = < 0x0 >;                    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:180 */
-				spi-max-frequency = < 0xf4240 >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:181 */
-				frame-format = "motorola";        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:183 */
-				duplex = "full";                  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:184 */
+				compatible = "zephyr,spi-device"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:173 */
+				reg = < 0x0 >;                    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:174 */
+				spi-max-frequency = < 0xf4240 >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:175 */
+				frame-format = "motorola";        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:177 */
+				duplex = "full";                  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:178 */
 			};
 		};
 
@@ -255,9 +255,9 @@
 			compatible = "nordic,nrf-gpiote"; /* in zephyr\dts\arm\nordic\nrf52833.dtsi:226 */
 			reg = < 0x40006000 0x1000 >;      /* in zephyr\dts\arm\nordic\nrf52833.dtsi:227 */
 			interrupts = < 0x6 0x5 >;         /* in zephyr\dts\arm\nordic\nrf52833.dtsi:228 */
-			status = "okay";                  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:121 */
+			status = "okay";                  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:124 */
 			instance = < 0x0 >;               /* in zephyr\dts\arm\nordic\nrf52833.dtsi:230 */
-			phandle = < 0xa >;                /* in zephyr\dts\arm\nordic\nrf52833.dtsi:559 */
+			phandle = < 0x9 >;                /* in zephyr\dts\arm\nordic\nrf52833.dtsi:559 */
 		};
 
 		/* node '/soc/adc@40007000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:233 */
@@ -290,7 +290,7 @@
 			max-bit-width = < 0x20 >;        /* in zephyr\dts\arm\nordic\nrf52833.dtsi:257 */
 			interrupts = < 0x9 0x1 >;        /* in zephyr\dts\arm\nordic\nrf52833.dtsi:258 */
 			prescaler = < 0x0 >;             /* in zephyr\dts\arm\nordic\nrf52833.dtsi:259 */
-			phandle = < 0xb >;               /* in zephyr\dts\vendor\nordic\nrf_common.dtsi:41 */
+			phandle = < 0xa >;               /* in zephyr\dts\vendor\nordic\nrf_common.dtsi:41 */
 		};
 
 		/* node '/soc/timer@4000a000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:262 */
@@ -370,15 +370,15 @@
 
 		/* node '/soc/qdec@40012000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:329 */
 		qdec: qdec0: qdec@40012000 {
-			compatible = "nordic,nrf-qdec"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:133 */
+			compatible = "nordic,nrf-qdec"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:136 */
 			reg = < 0x40012000 0x1000 >;    /* in zephyr\dts\arm\nordic\nrf52833.dtsi:331 */
 			interrupts = < 0x12 0x1 >;      /* in zephyr\dts\arm\nordic\nrf52833.dtsi:332 */
-			status = "okay";                /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:134 */
-			pinctrl-0 = < &qdec0_default >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:136 */
-			pinctrl-names = "default";      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:137 */
-			led-pre = < 0x0 >;              /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:138 */
-			steps = < 0x60 >;               /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:140 */
-			enable-pin = < 0xffffffff >;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:142 */
+			status = "okay";                /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:137 */
+			pinctrl-0 = < &qdec0_default >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:139 */
+			pinctrl-names = "default";      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:140 */
+			led-pre = < 0x0 >;              /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:141 */
+			steps = < 0x60 >;               /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:143 */
+			enable-pin = < 0xffffffff >;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:145 */
 		};
 
 		/* node '/soc/comparator@40013000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:336 */
@@ -470,8 +470,10 @@
 			compatible = "nordic,nrf-pwm"; /* in zephyr\dts\arm\nordic\nrf52833.dtsi:410 */
 			reg = < 0x4001c000 0x1000 >;   /* in zephyr\dts\arm\nordic\nrf52833.dtsi:411 */
 			interrupts = < 0x1c 0x1 >;     /* in zephyr\dts\arm\nordic\nrf52833.dtsi:412 */
-			status = "disabled";           /* in zephyr\dts\arm\nordic\nrf52833.dtsi:413 */
+			status = "okay";               /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:186 */
 			#pwm-cells = < 0x3 >;          /* in zephyr\dts\arm\nordic\nrf52833.dtsi:414 */
+			pinctrl-0 = < &pwm0_default >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:187 */
+			pinctrl-names = "default";     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:188 */
 		};
 
 		/* node '/soc/pdm@4001d000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:417 */
@@ -504,34 +506,34 @@
 				write-block-size = < 0x4 >;    /* in zephyr\dts\arm\nordic\nrf52833.dtsi:442 */
 				reg = < 0x0 0x80000 >;         /* in zephyr\dts\arm\nordic\nrf52833_qdaa.dtsi:11 */
 
-				/* node '/soc/flash-controller@4001e000/flash@0/partitions' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:38 */
+				/* node '/soc/flash-controller@4001e000/flash@0/partitions' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:41 */
 				partitions {
-					compatible = "fixed-partitions"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:39 */
-					#address-cells = < 0x1 >;        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:40 */
-					#size-cells = < 0x1 >;           /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:41 */
+					compatible = "fixed-partitions"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:42 */
+					#address-cells = < 0x1 >;        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:43 */
+					#size-cells = < 0x1 >;           /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:44 */
 
-					/* node '/soc/flash-controller@4001e000/flash@0/partitions/partition@0' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:43 */
+					/* node '/soc/flash-controller@4001e000/flash@0/partitions/partition@0' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:46 */
 					boot_partition: partition@0 {
-						label = "mcuboot";    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:44 */
-						reg = < 0x0 0xc000 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:45 */
+						label = "mcuboot";    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:47 */
+						reg = < 0x0 0xc000 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:48 */
 					};
 
-					/* node '/soc/flash-controller@4001e000/flash@0/partitions/partition@c000' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:48 */
+					/* node '/soc/flash-controller@4001e000/flash@0/partitions/partition@c000' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:51 */
 					slot0_partition: partition@c000 {
-						label = "image-0";        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:49 */
-						reg = < 0xc000 0x37000 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:50 */
+						label = "image-0";        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:52 */
+						reg = < 0xc000 0x37000 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:53 */
 					};
 
-					/* node '/soc/flash-controller@4001e000/flash@0/partitions/partition@43000' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:53 */
+					/* node '/soc/flash-controller@4001e000/flash@0/partitions/partition@43000' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:56 */
 					slot1_partition: partition@43000 {
-						label = "image-1";         /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:54 */
-						reg = < 0x43000 0x37000 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:55 */
+						label = "image-1";         /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:57 */
+						reg = < 0x43000 0x37000 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:58 */
 					};
 
-					/* node '/soc/flash-controller@4001e000/flash@0/partitions/partition@7a000' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:58 */
+					/* node '/soc/flash-controller@4001e000/flash@0/partitions/partition@7a000' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:61 */
 					storage_partition: partition@7a000 {
-						label = "storage";        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:59 */
-						reg = < 0x7a000 0x6000 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:60 */
+						label = "storage";        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:62 */
+						reg = < 0x7a000 0x6000 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:63 */
 					};
 				};
 			};
@@ -620,12 +622,7 @@
 			compatible = "nordic,nrf-uarte"; /* in zephyr\dts\arm\nordic\nrf52833.dtsi:524 */
 			reg = < 0x40028000 0x1000 >;     /* in zephyr\dts\arm\nordic\nrf52833.dtsi:525 */
 			interrupts = < 0x28 0x1 >;       /* in zephyr\dts\arm\nordic\nrf52833.dtsi:526 */
-			status = "okay";                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:156 */
-			current-speed = < 0x1c200 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:157 */
-			pinctrl-0 = < &uart1_def >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:158 */
-			pinctrl-1 = < &uart1_slp >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:159 */
-			pinctrl-names = "default",
-			                "sleep";         /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:160 */
+			status = "disabled";             /* in zephyr\dts\arm\nordic\nrf52833.dtsi:527 */
 		};
 
 		/* node '/soc/pwm@4002d000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:530 */
@@ -657,10 +654,10 @@
 			gpio-controller;                             /* in zephyr\dts\arm\nordic\nrf52833.dtsi:553 */
 			reg = < 0x50000000 0x200 0x50000500 0x300 >; /* in zephyr\dts\arm\nordic\nrf52833.dtsi:554 */
 			#gpio-cells = < 0x2 >;                       /* in zephyr\dts\arm\nordic\nrf52833.dtsi:556 */
-			status = "okay";                             /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:125 */
+			status = "okay";                             /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:128 */
 			port = < 0x0 >;                              /* in zephyr\dts\arm\nordic\nrf52833.dtsi:558 */
 			gpiote-instance = < &gpiote >;               /* in zephyr\dts\arm\nordic\nrf52833.dtsi:559 */
-			phandle = < 0xc >;                           /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:19 */
+			phandle = < 0xb >;                           /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:19 */
 		};
 
 		/* node '/soc/gpio@50000300' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:562 */
@@ -670,10 +667,10 @@
 			reg = < 0x50000300 0x200 0x50000800 0x300 >; /* in zephyr\dts\arm\nordic\nrf52833.dtsi:565 */
 			#gpio-cells = < 0x2 >;                       /* in zephyr\dts\arm\nordic\nrf52833.dtsi:567 */
 			ngpios = < 0xa >;                            /* in zephyr\dts\arm\nordic\nrf52833.dtsi:568 */
-			status = "okay";                             /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:129 */
+			status = "okay";                             /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:132 */
 			port = < 0x1 >;                              /* in zephyr\dts\arm\nordic\nrf52833.dtsi:570 */
 			gpiote-instance = < &gpiote >;               /* in zephyr\dts\arm\nordic\nrf52833.dtsi:571 */
-			phandle = < 0xd >;                           /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:26 */
+			phandle = < 0xc >;                           /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:27 */
 		};
 	};
 
@@ -683,95 +680,84 @@
 
 		/* node '/pin-controller/uart0_default' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:2 */
 		uart0_default: uart0_default {
-			phandle = < 0x2 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:149 */
+			phandle = < 0x2 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:152 */
 
 			/* node '/pin-controller/uart0_default/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:3 */
 			group1 {
-				psels = < 0x6 >,
-				        < 0x1000008 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:4 */
+				psels = < 0x1a >,
+				        < 0x100001b >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:4 */
 			};
 		};
 
 		/* node '/pin-controller/uart0_sleep' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:9 */
 		uart0_sleep: uart0_sleep {
-			phandle = < 0x3 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:150 */
+			phandle = < 0x3 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:153 */
 
 			/* node '/pin-controller/uart0_sleep/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:10 */
 			group1 {
-				psels = < 0x6 >,
-				        < 0x1000008 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:11 */
+				psels = < 0x1a >,
+				        < 0x100001b >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:11 */
 				low-power-enable;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:13 */
 			};
 		};
 
-		/* node '/pin-controller/uart1_def' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:16 */
-		uart1_def: uart1_def {
-			phandle = < 0x8 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:158 */
-
-			/* node '/pin-controller/uart1_def/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:17 */
-			group1 {
-				psels = < 0x22 >,
-				        < 0x1000024 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:18 */
-			};
-		};
-
-		/* node '/pin-controller/uart1_slp' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:22 */
-		uart1_slp: uart1_slp {
-			phandle = < 0x9 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:159 */
-
-			/* node '/pin-controller/uart1_slp/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:23 */
-			group1 {
-				psels = < 0x22 >,
-				        < 0x1000024 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:24 */
-				low-power-enable;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:26 */
-			};
-		};
-
-		/* node '/pin-controller/spi1_def' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:29 */
+		/* node '/pin-controller/spi1_def' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:16 */
 		spi1_def: spi1_def {
-			phandle = < 0x5 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:173 */
+			phandle = < 0x5 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:167 */
 
-			/* node '/pin-controller/spi1_def/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:30 */
+			/* node '/pin-controller/spi1_def/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:17 */
 			group1 {
-				psels = < 0x400000d >,
-				        < 0x500000b >,
-				        < 0x600000c >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:31 */
+				psels = < 0x4000011 >,
+				        < 0x5000015 >,
+				        < 0x6000014 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:18 */
 			};
 		};
 
-		/* node '/pin-controller/spi1_slp' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:36 */
+		/* node '/pin-controller/spi1_slp' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:23 */
 		spi1_slp: spi1_slp {
-			phandle = < 0x6 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:174 */
+			phandle = < 0x6 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:168 */
 
-			/* node '/pin-controller/spi1_slp/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:37 */
+			/* node '/pin-controller/spi1_slp/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:24 */
 			group1 {
-				psels = < 0x400000d >,
-				        < 0x500000b >,
-				        < 0x600000c >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:38 */
-				low-power-enable;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:41 */
+				psels = < 0x4000011 >,
+				        < 0x5000015 >,
+				        < 0x6000014 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:25 */
+				low-power-enable;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:28 */
 			};
 		};
 
-		/* node '/pin-controller/qdec0_default' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:44 */
+		/* node '/pin-controller/qdec0_default' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:31 */
 		qdec0_default: qdec0_default {
-			phandle = < 0x7 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:136 */
+			phandle = < 0x7 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:139 */
 
-			/* node '/pin-controller/qdec0_default/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:45 */
+			/* node '/pin-controller/qdec0_default/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:32 */
 			group1 {
 				psels = < 0x1a000026 >,
-				        < 0x1b000027 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:46 */
-				bias-pull-up;           /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:48 */
+				        < 0x1b000027 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:33 */
+				bias-pull-up;           /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:35 */
 			};
 		};
 
-		/* node '/pin-controller/i2c0_default' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:51 */
+		/* node '/pin-controller/i2c0_default' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:38 */
 		i2c0_default: i2c0_default {
-			phandle = < 0x4 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:166 */
+			phandle = < 0x4 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:160 */
 
-			/* node '/pin-controller/i2c0_default/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:52 */
+			/* node '/pin-controller/i2c0_default/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:39 */
 			group1 {
-				psels = < 0xc00001a >,
-				        < 0xb00001b >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:54 */
+				psels = < 0xc000029 >,
+				        < 0xb00000c >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:41 */
+			};
+		};
+
+		/* node '/pin-controller/pwm0_default' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:48 */
+		pwm0_default: pwm0_default {
+			phandle = < 0x8 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:187 */
+
+			/* node '/pin-controller/pwm0_default/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:49 */
+			group1 {
+				psels = < 0x16000003 >,
+				        < 0x17000002 >,
+				        < 0x18000021 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:50 */
 			};
 		};
 	};
@@ -827,46 +813,49 @@
 
 	/* node '/zephyr,user' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:18 */
 	zephyr,user {
-		OUTPUT_KILL-gpios = < &gpio0 0x1 0x20 >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:19 */
-		FIVE_VOLT_EN-gpios = < &gpio0 0x5 0x20 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:20 */
-		SNK_EN_1-gpios = < &gpio0 0x9 0x20 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:21 */
-		SNK_EN_2-gpios = < &gpio0 0xa 0x20 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:22 */
-		DAC_LOAD-gpios = < &gpio0 0x10 0x10 >;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:23 */
-		CHG_STAT_1-gpios = < &gpio0 0x18 0x20 >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:24 */
-		CHG_STAT_2-gpios = < &gpio0 0x19 0x20 >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:25 */
-		USB_ATTACH-gpios = < &gpio1 0x8 0x20 >;   /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:26 */
-		DC_IN_PG-gpios = < &gpio1 0x9 0x20 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:27 */
-		TRG-gpios = < &gpio0 0x17 0x20 >;         /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:28 */
-		RST-gpios = < &gpio1 0x5 0x20 >;          /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:29 */
-		SRC_EN1-gpios = < &gpio1 0x3 0x20 >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:30 */
-		SRC_EN2-gpios = < &gpio0 0x13 0x20 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:31 */
-		SCREEN_RESET-gpios = < &gpio0 0x2 0x20 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:32 */
-		BOOST_EN-gpios = < &gpio0 0x1e 0x20 >;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:33 */
+		output_kill_gpios = < &gpio0 0x1d 0x20 >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:19 */
+		five_volt_en_gpios = < &gpio0 0x7 0x20 >;  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:20 */
+		snk_en_1_gpios = < &gpio0 0x9 0x20 >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:21 */
+		snk_en_2_gpios = < &gpio0 0xa 0x20 >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:22 */
+		dac_load_gpios = < &gpio0 0xd 0x10 >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:23 */
+		chg_stat_1_gpios = < &gpio0 0x18 0x20 >;   /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:24 */
+		chg_stat_2_gpios = < &gpio0 0x16 0x20 >;   /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:25 */
+		usb_attach_gpios = < &gpio0 0xb 0x1 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:26 */
+		dc_in_pg_gpios = < &gpio1 0x8 0x20 >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:27 */
+		trg_gpios = < &gpio0 0x17 0x20 >;          /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:28 */
+		rst_gpios = < &gpio1 0x5 0x20 >;           /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:29 */
+		src_en1_gpios = < &gpio1 0x3 0x20 >;       /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:30 */
+		src_en2_gpios = < &gpio0 0x13 0x20 >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:31 */
+		screen_reset_gpios = < &gpio0 0x19 0x20 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:32 */
+		boost_en_gpios = < &gpio0 0x1e 0x20 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:33 */
+		display_dc_gpios = < &gpio1 0x6 0x20 >;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:34 */
+		display_cs_gpios = < &gpio1 0x7 0x20 >;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:35 */
+		accel_int_gpios = < &gpio0 0x10 0x0 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:36 */
 	};
 
-	/* node '/buttons' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:80 */
+	/* node '/buttons' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:83 */
 	buttons {
-		compatible = "gpio-keys"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:81 */
+		compatible = "gpio-keys"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:84 */
 
-		/* node '/buttons/button_0' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:83 */
+		/* node '/buttons/button_0' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:86 */
 		button0: button_0 {
-			gpios = < &gpio0 0x0 0x1 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:84 */
-			label = "Trigger switch";   /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:85 */
-			zephyr,code = < 0xb >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:86 */
+			gpios = < &gpio0 0x0 0x1 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:87 */
+			label = "Trigger switch";   /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:88 */
+			zephyr,code = < 0xb >;      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:89 */
 		};
 
-		/* node '/buttons/button_1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:89 */
+		/* node '/buttons/button_1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:92 */
 		button1: button_1 {
-			gpios = < &gpio0 0x14 0x1 >;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:90 */
-			label = "Push button switch 1"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:91 */
-			zephyr,code = < 0x2 >;          /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:92 */
+			gpios = < &gpio0 0x4 0x1 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:93 */
+			label = "Push button switch 1"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:94 */
+			zephyr,code = < 0x2 >;          /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:95 */
 		};
 
-		/* node '/buttons/button_2' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:95 */
+		/* node '/buttons/button_2' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:98 */
 		button2: button_2 {
-			gpios = < &gpio0 0x15 0x1 >;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:96 */
-			label = "Push button switch 2"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:97 */
-			zephyr,code = < 0x3 >;          /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:98 */
+			gpios = < &gpio0 0x2 0x1 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:99 */
+			label = "Push button switch 2"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:100 */
+			zephyr,code = < 0x3 >;          /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:101 */
 		};
 	};
 };

@@ -736,43 +736,30 @@
 &pinctrl {
  uart0_default: uart0_default {
   group1 {
-   psels = <((((((0) * 32U) + (6)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (8)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>;
+   psels = <((((((0) * 32U) + (26)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>,
+    <((((((0) * 32U) + (27)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>;
   };
  };
 
  uart0_sleep: uart0_sleep {
   group1 {
-   psels = <((((((0) * 32U) + (6)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (8)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>;
+   psels = <((((((0) * 32U) + (26)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>,
+    <((((((0) * 32U) + (27)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>;
    low-power-enable;
   };
  };
-    uart1_def: uart1_def {
-        group1 {
-            psels = <((((((1) * 32U) + (2)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>,
-                <((((((1) * 32U) + (4)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>;
-        };
-    };
-    uart1_slp: uart1_slp {
-        group1 {
-            psels = <((((((1) * 32U) + (2)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>,
-                <((((((1) * 32U) + (4)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>;
-            low-power-enable;
-        };
-    };
     spi1_def: spi1_def {
         group1 {
-            psels = <((((((0) * 32U) + (13)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
-                    <((((((0) * 32U) + (11)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
-     <((((((0) * 32U) + (12)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
+            psels = <((((((0) * 32U) + (17)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
+                    <((((((0) * 32U) + (21)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
+     <((((((0) * 32U) + (20)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
         };
     };
     spi1_slp: spi1_slp {
         group1 {
-            psels = <((((((0) * 32U) + (13)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
-                    <((((((0) * 32U) + (11)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
-     <((((((0) * 32U) + (12)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
+            psels = <((((((0) * 32U) + (17)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
+                    <((((((0) * 32U) + (21)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
+     <((((((0) * 32U) + (20)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
             low-power-enable;
         };
     };
@@ -786,9 +773,18 @@
     i2c0_default: i2c0_default {
         group1 {
 
-            psels = <((((((0) * 32U) + (26)) & 0x1FFU) << 0U) | ((12U & 0xFFU) << 24U))>,
-                    <((((((0) * 32U) + (27)) & 0x1FFU) << 0U) | ((11U & 0xFFU) << 24U))>;
+            psels = <((((((1) * 32U) + (9)) & 0x1FFU) << 0U) | ((12U & 0xFFU) << 24U))>,
+                    <((((((0) * 32U) + (12)) & 0x1FFU) << 0U) | ((11U & 0xFFU) << 24U))>;
 
+        };
+    };
+
+
+    pwm0_default: pwm0_default {
+        group1 {
+            psels = <((((((0) * 32U) + (3)) & 0x1FFU) << 0U) | ((22U & 0xFFU) << 24U))>,
+                    <((((((0) * 32U) + (2)) & 0x1FFU) << 0U) | ((23U & 0xFFU) << 24U))>,
+                    <((((((1) * 32U) + (1)) & 0x1FFU) << 0U) | ((24U & 0xFFU) << 24U))>;
         };
     };
 };
@@ -796,7 +792,7 @@
 
 
 / {
- model = "iStim Devic V1 ";
+ model = "iStim Devic V2 ";
  compatible = "NA,iStim";
 
  chosen {
@@ -808,21 +804,24 @@
  };
 
  zephyr,user {
-  OUTPUT_KILL-gpios = <&gpio0 1 (1 << 5)>;
-  FIVE_VOLT_EN-gpios = <&gpio0 5 (1 << 5)>;
-  SNK_EN_1-gpios = <&gpio0 9 (1 << 5)>;
-  SNK_EN_2-gpios = <&gpio0 10 (1 << 5)>;
-  DAC_LOAD-gpios = <&gpio0 16 (1 << 4)>;
-  CHG_STAT_1-gpios = <&gpio0 24 (1 << 5)>;
-  CHG_STAT_2-gpios = <&gpio0 25 (1 << 5)>;
-  USB_ATTACH-gpios = <&gpio1 8 (1 << 5)>;
-  DC_IN_PG-gpios = <&gpio1 9 (1 << 5)>;
-  TRG-gpios = <&gpio0 23 (1 << 5)>;
-  RST-gpios = <&gpio1 5 (1 << 5)>;
-  SRC_EN1-gpios = <&gpio1 3 (1 << 5)>;
-  SRC_EN2-gpios = <&gpio0 19 (1 << 5)>;
-  SCREEN_RESET-gpios = <&gpio0 2 (1 << 5)>;
-  BOOST_EN-gpios = <&gpio0 30 (1 << 5)>;
+  output_kill_gpios = <&gpio0 29 (1 << 5)>;
+  five_volt_en_gpios = <&gpio0 7 (1 << 5)>;
+  snk_en_1_gpios = <&gpio0 9 (1 << 5)>;
+  snk_en_2_gpios = <&gpio0 10 (1 << 5)>;
+  dac_load_gpios = <&gpio0 13 (1 << 4)>;
+  chg_stat_1_gpios = <&gpio0 24 (1 << 5)>;
+  chg_stat_2_gpios = <&gpio0 22 (1 << 5)>;
+  usb_attach_gpios = <&gpio0 11 (1 << 0)>;
+  dc_in_pg_gpios = <&gpio1 8 (1 << 5)>;
+  trg_gpios = <&gpio0 23 (1 << 5)>;
+  rst_gpios = <&gpio1 5 (1 << 5)>;
+  src_en1_gpios = <&gpio1 3 (1 << 5)>;
+  src_en2_gpios = <&gpio0 19 (1 << 5)>;
+  screen_reset_gpios = <&gpio0 25 (1 << 5)>;
+  boost_en_gpios = <&gpio0 30 (1 << 5)>;
+  display_dc_gpios = <&gpio1 6 (1 << 5)>;
+  display_cs_gpios = <&gpio1 7 (1 << 5)>;
+  accel_int_gpios = <&gpio0 16 (0 << 0)>;
  };
 };
 
@@ -879,13 +878,13 @@
   };
 
   button1: button_1 {
-   gpios = <&gpio0 20 ((1 << 0))>;
+   gpios = <&gpio0 4 ((1 << 0))>;
    label = "Push button switch 1";
    zephyr,code = <2>;
   };
 
   button2: button_2 {
-   gpios = <&gpio0 21 ((1 << 0))>;
+   gpios = <&gpio0 2 ((1 << 0))>;
    label = "Push button switch 2";
    zephyr,code = <3>;
   };
@@ -943,15 +942,6 @@
  pinctrl-names = "default", "sleep";
 };
 
-
-&uart1 {
-    status = "okay";
-    current-speed = <115200>;
-    pinctrl-0 = <&uart1_def>;
-    pinctrl-1 = <&uart1_slp>;
-    pinctrl-names = "default", "sleep";
-};
-
 &i2c0 {
     status = "okay";
     clock-frequency = <100000>;
@@ -978,6 +968,12 @@
 
 
     };
+};
+
+&pwm0 {
+    status = "okay";
+    pinctrl-0 = <&pwm0_default>;
+    pinctrl-names = "default";
 };
 
 zephyr_udc0: &usbd {

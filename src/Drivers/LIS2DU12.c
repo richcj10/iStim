@@ -25,7 +25,7 @@ void InitAcc(){
 int lis2du12_config(lis2du12_odr_t odr, lis2du12_bw_t bw, lis2du12_fs_t fs){
     // Power-down first (ODR=OFF) to be safe when changing mode
     char ctrl5 = (0 << LIS2DU12_CTRL5_ODR_SHIFT);
-    int ret = i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_CTRL5, ctrl5,1);
+    int ret = i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_CTRL5, &ctrl5, 1);
     if (ret) return ret;
 
     // Compose new CTRL5 value
@@ -34,7 +34,7 @@ int lis2du12_config(lis2du12_odr_t odr, lis2du12_bw_t bw, lis2du12_fs_t fs){
     ctrl5 |= ((char)fs << LIS2DU12_CTRL5_FS_SHIFT) & LIS2DU12_CTRL5_FS_MASK;
 
 
-    return i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_CTRL5, ctrl5,1);
+    return i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_CTRL5, &ctrl5, 1);
 }
 
 int lis2du12_read_xyz_mg(lis2du12_fs_t fs, float *x_mg, float *y_mg, float *z_mg){
@@ -100,17 +100,17 @@ int lis2du12_enable_motion_interrupt(uint8_t threshold_mg, uint8_t duration_ms)
     /* INT1_CTRL: Enable X, Y, Z motion detection (low+high events, OR logic) */
     /* Bit 7=0 (OR logic), Bit 6=0 (6D disabled), Bits 5-0 enable all axes */
     ctrl_val = (1 << 5) | (1 << 4) | (1 << 3) | (1 << 2) | (1 << 1) | (1 << 0);  /* ZHIE | ZLIE | YHIE | YLIE | XHIE | XLIE */
-    ret = i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_INT1_CTRL, ctrl_val, 1);
+    ret = i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_INT1_CTRL, &ctrl_val, 1);
     if(ret) return ret;
     
     /* INT1_THS: Motion threshold in LSBs (1 LSB = ~1mg for 2G range) */
     ths_val = threshold_mg & 0x7F;  /* 7 bits for threshold */
-    ret = i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_INT1_THS, ths_val, 1);
+    ret = i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_INT1_THS, &ths_val, 1);
     if(ret) return ret;
     
     /* INT1_DUR: Minimum duration (1 count = 1/ODR, e.g. 12.5ms at 80Hz) */
     dur_val = duration_ms & 0x7F;
-    ret = i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_INT1_DUR, dur_val, 1);
+    ret = i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_INT1_DUR, &dur_val, 1);
     
     return ret;
 }
@@ -123,7 +123,7 @@ int lis2du12_enable_motion_interrupt(uint8_t threshold_mg, uint8_t duration_ms)
 int lis2du12_read_int1_status(uint8_t *status)
 {
     char sta_val = 0;
-    int ret = i2c_read_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_INT1_CTRL, &sta_val, 1);
+    int ret = i2c_read_reg8(LIS2DU12_I2C_ADDR, 0x07, &sta_val, 1);  /* INT1_SRC register at 0x07 */
     *status = (uint8_t)sta_val;
     return ret;
 }

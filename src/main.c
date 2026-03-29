@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include <math.h>
 
  #include "BSP/UART.h"
 #include "BSP/IO.h"
@@ -53,8 +54,6 @@ bool triggerState = false;
 
 /* ---- Backlight Control ---- */
 static uint8_t backlightBrightness = 50;  /* 0-100% */
-static bool previousBL1State = false;     /* Button 1 state for BL1 */
-static bool previousBL2State = false;     /* Button 2 state for BL2 */
 static uint32_t lastBatteryUpdateMs = 0;
 static uint32_t lastStatusUpdateMs = 0;
 
@@ -145,7 +144,7 @@ int main(void)
     k_msleep(100);
 
     printf("[INIT] Initializing Display Driver...\n");
-    dt010atft_init();
+    dt010atft_set_display_on(1);  /* Enable display */
     k_msleep(100);
 
     /* ---- Display Welcome Screen ---- */
@@ -161,7 +160,7 @@ int main(void)
     float batt_volt = max17049_getPackVoltage();
     char batt_str[32];
     dt010atft_set_text_color(DT010ATFT_COLOR_GREEN, DT010ATFT_COLOR_BLACK);
-    snprintf(batt_str, sizeof(batt_str), "Batt: %.2fV (%d%%)", batt_volt, batt_soc);
+    snprintf(batt_str, sizeof(batt_str), "Batt: %.2fV (%d%%)", (double)batt_volt, batt_soc);
     dt010atft_write_text(50, 100, batt_str);
     
     /* ---- Power Enable ---- */
@@ -274,12 +273,12 @@ void Control_task_thread(void* pvParameter)
             float batteryTemp = max17049_getTemperature();
             
             printf("[BATT] Voltage: %.2fV | SOC: %d%% | Temp: %.1f°C\n", 
-                   batteryVoltage, batterySOC, batteryTemp);
+                   (double)batteryVoltage, batterySOC, (double)batteryTemp);
             
             /* Update display with battery info */
             char batt_str[64];
             snprintf(batt_str, sizeof(batt_str), "Batt: %.2fV (%d%%) T:%.0fC BL:%d%%", 
-                     batteryVoltage, batterySOC, batteryTemp, backlightBrightness);
+                     (double)batteryVoltage, batterySOC, (double)batteryTemp, backlightBrightness);
             dt010atft_set_text_color(DT010ATFT_COLOR_YELLOW, DT010ATFT_COLOR_BLACK);
             dt010atft_write_text(0, 200, batt_str);
         }
@@ -290,14 +289,9 @@ void Control_task_thread(void* pvParameter)
             lastStatusUpdateMs = currentMs;
             printf("[USB-PD] Status Report:\n");
             printf("  PDO Count: %d\n", stusb4500_getPdoNumber());
-            printf("  PDO1: %.1fV @ %.2fA\n", stusb4500_getVoltage(1), stusb4500_getCurrent(1));
-            printf("  PDO2: %.1fV @ %.2fA\n", stusb4500_getVoltage(2), stusb4500_getCurrent(2));
-            printf("  PDO3: %.1fV @ %.2fA\n", stusb4500_getVoltage(3), stusb4500_getCurrent(3));
-            
-            if(stusb4500_isVoltageAlert())
-                printf("  ⚠️  VOLTAGE ALERT\n");
-            if(stusb4500_isSOCAlert())
-                printf("  ⚠️  SOC ALERT\n");
+            printf("  PDO1: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(1), (double)stusb4500_getCurrent(1));
+            printf("  PDO2: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(2), (double)stusb4500_getCurrent(2));
+            printf("  PDO3: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(3), (double)stusb4500_getCurrent(3));
         }
 
         /* ---- Main Processing Delay ---- */
@@ -334,14 +328,14 @@ void EventHandlingThread(void* pvParameters)
             if((currentMs - lastMotionReportMs) >= 100)  /* Debounce: min 100ms between reports */
             {
                 lastMotionReportMs = currentMs;
-                printf("[MOTION-INT] Motion detected! Event #%lu\n", motionEventCount);
+                printf("[MOTION-INT] Motion detected! Event #%u\n", motionEventCount);
                 
                 /* Read current acceleration to show what triggered interrupt */
                 float x, y, z;
                 lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
                 float magnitude = sqrtf(x*x + y*y + z*z);
                 printf("[MOTION-INT] Current acceleration: %.1f mg (X:%+6.2f Y:%+6.2f Z:%+6.2f)\n", 
-                       magnitude, x, y, z);
+                       (double)magnitude, (double)x, (double)y, (double)z);
             }
         }
         
@@ -351,13 +345,13 @@ void EventHandlingThread(void* pvParameters)
             lastAccelLogMs = currentMs;
             float x, y, z;
             lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
-            printf("[ACCEL] X: %+6.2f  Y: %+6.2f  Z: %+6.2f mg\n", x, y, z);
+            printf("[ACCEL] X: %+6.2f  Y: %+6.2f  Z: %+6.2f mg\n", (double)x, (double)y, (double)z);
             
             /* Calculate magnitude for motion detection */
             float magnitude = sqrtf(x*x + y*y + z*z);
             if(magnitude > 2000.0f)  /* High motion threshold */
             {
-                printf("[MOTION] High motion detected: %.1f mg\n", magnitude);
+                printf("[MOTION] High motion detected: %.1f mg\n", (double)magnitude);
             }
         }
         
@@ -373,15 +367,15 @@ void EventHandlingThread(void* pvParameters)
             /* Health monitoring */
             if(max17049_isBatteryLow())
             {
-                printf("[BATT-WARN] LOW BATTERY! SOC: %d%% | Voltage: %.2fV\n", soc, voltage);
+                printf("[BATT-WARN] LOW BATTERY! SOC: %d%% | Voltage: %.2fV\n", soc, (double)voltage);
                 /* Could trigger low power mode here */
             }
             
             if(!max17049_isBatteryHealthy())
             {
                 printf("[BATT-ERR] Battery health compromised!\n");
-                printf("  Voltage: %.2fV (expect 7.0-8.4V)\n", voltage);
-                printf("  Temp: %.1f°C (expect -10 to +60°C)\n", temp);
+                printf("  Voltage: %.2fV (expect 7.0-8.4V)\n", (double)voltage);
+                printf("  Temp: %.1f°C (expect -10 to +60°C)\n", (double)temp);
                 printf("  Health: %d%%\n", max17049_getHealthPercentage());
             }
             else

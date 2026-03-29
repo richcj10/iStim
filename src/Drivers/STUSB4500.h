@@ -127,17 +127,15 @@ uint8_t stusb4500_getReqSrcCurrent(void);
 /* System control */
 void stusb4500_softReset(void);
 
+/* NVM and internal functions */
+uint32_t stusb4500_readPDO(uint8_t pdo_numb);
+uint8_t stusb4500_CUST_EnterWriteMode(unsigned char erasedSector);
+uint8_t stusb4500_CUST_WriteSector(uint8_t sectorNum, uint8_t *sectorData);
+uint8_t stusb4500_CUST_ExitTestMode(void);
+
 /* Legacy wrapper functions for backwards compatibility */
 void InitstUSB4500(void);
 void STUSB4500Config(void);
 void STUSB450Debug(void);
-void stusb4500_setUsbCommCapable(char value);
-void stusb4500_setPowerAbove5vOnly(char value);
-void stusb4500_write(char defaultVals);
-char stusb4500_CUST_EnterWriteMode(unsigned char ErasedSector);
-char CUST_WriteSector(char SectorNumber, char* Data);
-char CUST_ExitTestMode(void);
-void stusb4500_softReset(void);
-
 
 #endif

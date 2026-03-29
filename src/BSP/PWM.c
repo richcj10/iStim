@@ -4,15 +4,15 @@
 #include <stdio.h>
 
 // ---- PWM Device Configuration ----
+// Use PWM0 module which typically has 4 channels on nRF52
 #define PWM0_NODE DT_NODELABEL(pwm0)
-#define PWM1_NODE DT_NODELABEL(pwm1)
-#define PWM2_NODE DT_NODELABEL(pwm2)
 
-static const struct pwm_dt_spec pwm_devices[PWM_CHANNEL_COUNT] = {
-    [PWM_CHANNEL_BACKLIGHT]     = PWM_DT_SPEC_GET(PWM0_NODE),
-    [PWM_CHANNEL_BUTTON_BL_2]   = PWM_DT_SPEC_GET(PWM1_NODE),
-    [PWM_CHANNEL_BUTTON_BL_1]   = PWM_DT_SPEC_GET(PWM2_NODE),
-};
+// PWM0 has 4 channels: use channels 0, 1, 2
+static const struct device *pwm0_dev;
+
+#define PWM0_CH_BACKLIGHT   0   // Backlight on PWM0 channel 0 (P0.03)
+#define PWM0_CH_BUTTON_BL1  1   // Button BL1 on PWM0 channel 1 (P0.02)
+#define PWM0_CH_BUTTON_BL2  2   // Button BL2 on PWM0 channel 2 (P1.01)
 
 // PWM Parameters
 #define PWM_FREQ_HZ           20000  // 20 kHz (reduces flicker, efficient)
@@ -40,22 +40,24 @@ int InitPWM(void)
 {
     int ret;
     
-    printf("PWM: Initializing PWM channels...\n");
+    printf("PWM: Initializing PWM channels on PWM0...\n");
     
-    // Check if all PWM devices are ready
-    for (int i = 0; i < PWM_CHANNEL_COUNT; i++) {
-        if (!pwm_is_ready_dt(&pwm_devices[i])) {
-            printf("PWM: Device %s not ready (channel %d)\n", channel_to_name(i), i);
-            return -ENODEV;
-        }
+    // Get PWM0 device pointer
+    pwm0_dev = DEVICE_DT_GET_OR_NULL(PWM0_NODE);
+    
+    if (!pwm0_dev || !device_is_ready(pwm0_dev)) {
+        printf("PWM: PWM0 device not ready\n");
+        return -ENODEV;
     }
+    
+    printf("PWM: PWM0 device is ready\n");
     
     // Set all channels to default brightness (100%)
     for (int i = 0; i < PWM_CHANNEL_COUNT; i++) {
         ret = SetPWMBrightness((pwm_channel_t)i, 100);
         if (ret) {
-            printf("PWM: Failed to set initial brightness for %s: %d\n", channel_to_name(i), ret);
-            return ret;
+            printf("PWM: Warning - Failed to set initial brightness for %s: %d\n", channel_to_name(i), ret);
+            // Don't fail the entire init if one channel fails
         }
     }
     
@@ -87,8 +89,25 @@ int SetPWMBrightness(pwm_channel_t channel, uint8_t brightness)
     // Formula: pulse_width = (brightness / 100) * period
     uint32_t pulse_us = (brightness * PWM_PERIOD_US) / 100;
     
-    // Set PWM: period in microseconds, pulse width in microseconds
-    int ret = pwm_set_dt(&pwm_devices[channel], PWM_USEC(PWM_PERIOD_US), PWM_USEC(pulse_us));
+    // Map logical channel to PWM0 physical channel
+    uint32_t pwm_ch;
+    
+    switch (channel) {
+        case PWM_CHANNEL_BACKLIGHT:
+            pwm_ch = PWM0_CH_BACKLIGHT;
+            break;
+        case PWM_CHANNEL_BUTTON_BL_2:
+            pwm_ch = PWM0_CH_BUTTON_BL2;
+            break;
+        case PWM_CHANNEL_BUTTON_BL_1:
+            pwm_ch = PWM0_CH_BUTTON_BL1;
+            break;
+        default:
+            return -EINVAL;
+    }
+    
+    // Set PWM on PWM0: channel, period in microseconds, pulse width in microseconds, flags
+    int ret = pwm_set(pwm0_dev, pwm_ch, PWM_USEC(PWM_PERIOD_US), PWM_USEC(pulse_us), 0);
     
     if (ret) {
         printf("PWM: Failed to set %s brightness to %u%%: %d\n", 

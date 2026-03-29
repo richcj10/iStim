@@ -1,6 +1,8 @@
 #ifndef LIS2DU12_H
 #define LIS2DU12_H
 
+#include <stdint.h>
+
 #define LIS2DU12_I2C_ADDR 0x18 // SA0 grounded; use 0x19 if SA0 is Vdd
 
 // ---- Register map (subset) ----

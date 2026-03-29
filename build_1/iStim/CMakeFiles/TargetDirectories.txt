@@ -188,6 +188,9 @@ C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/pinctrl/CMakeFiles/drivers__pin
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/pinctrl/CMakeFiles/rebuild_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/pinctrl/renesas/CMakeFiles/edit_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/pinctrl/renesas/CMakeFiles/rebuild_cache.dir
+C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/pwm/CMakeFiles/drivers__pwm.dir
+C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/pwm/CMakeFiles/edit_cache.dir
+C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/pwm/CMakeFiles/rebuild_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/sensor/CMakeFiles/drivers__sensor.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/sensor/CMakeFiles/edit_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/sensor/CMakeFiles/rebuild_cache.dir

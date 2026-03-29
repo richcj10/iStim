@@ -44,24 +44,12 @@
         };
     };
 
-    /* PWM0: Display backlight on P0.03 */
+    /* PWM0: All three channels for backlight and button backlights */
     pwm0_default: pwm0_default {
         group1 {
-            psels = <NRF_PSEL(PWM_OUT0, 0, 3)>;
-        };
-    };
-
-    /* PWM1: Button backlight 2 on P0.02 */
-    pwm1_default: pwm1_default {
-        group1 {
-            psels = <NRF_PSEL(PWM_OUT0, 0, 2)>;
-        };
-    };
-
-    /* PWM2: Button backlight 1 on P1.01 */
-    pwm2_default: pwm2_default {
-        group1 {
-            psels = <NRF_PSEL(PWM_OUT0, 1, 1)>;
+            psels = <NRF_PSEL(PWM_OUT0, 0, 3)>,   /* Channel 0: Backlight on P0.03 */
+                    <NRF_PSEL(PWM_OUT1, 0, 2)>,   /* Channel 1: Button BL1 on P0.02 */
+                    <NRF_PSEL(PWM_OUT2, 1, 1)>;   /* Channel 2: Button BL2 on P1.01 */
         };
     };
 };

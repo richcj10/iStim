@@ -16,20 +16,21 @@
 	};
 
 	zephyr,user {
-		OUTPUT_KILL-gpios = <&gpio0 29 GPIO_PULL_DOWN>;
-		FIVE_VOLT_EN-gpios = <&gpio0 7 GPIO_PULL_DOWN>;
-		SNK_EN_1-gpios = <&gpio0 9 GPIO_PULL_DOWN>;
-		SNK_EN_2-gpios = <&gpio0 10 GPIO_PULL_DOWN>;
-		DAC_LOAD-gpios = <&gpio0 13 GPIO_PULL_UP>;
-		CHG_STAT_1-gpios = <&gpio0 24 GPIO_PULL_DOWN>;
-		CHG_STAT_2-gpios = <&gpio0 22 GPIO_PULL_DOWN>;
-		DC_IN_PG-gpios = <&gpio1 8 GPIO_PULL_DOWN>;
-		TRG-gpios = <&gpio0 23 GPIO_PULL_DOWN>;
-		RST-gpios = <&gpio1 5 GPIO_PULL_DOWN>;
-		SRC_EN1-gpios = <&gpio1 3 GPIO_PULL_DOWN>;
-		SRC_EN2-gpios = <&gpio0 19 GPIO_PULL_DOWN>;
-		SCREEN_RESET-gpios = <&gpio0 25 GPIO_PULL_DOWN>;
-		BOOST_ENgpios = <&gpio0 30 GPIO_PULL_DOWN>;
+		output_kill_gpios = <&gpio0 29 GPIO_PULL_DOWN>;
+		five_volt_en_gpios = <&gpio0 7 GPIO_PULL_DOWN>;
+		snk_en_1_gpios = <&gpio0 9 GPIO_PULL_DOWN>;
+		snk_en_2_gpios = <&gpio0 10 GPIO_PULL_DOWN>;
+		dac_load_gpios = <&gpio0 13 GPIO_PULL_UP>;
+		chg_stat_1_gpios = <&gpio0 24 GPIO_PULL_DOWN>;
+		chg_stat_2_gpios = <&gpio0 22 GPIO_PULL_DOWN>;
+		usb_attach_gpios = <&gpio0 11 GPIO_ACTIVE_LOW>;
+		dc_in_pg_gpios = <&gpio1 8 GPIO_PULL_DOWN>;
+		trg_gpios = <&gpio0 23 GPIO_PULL_DOWN>;
+		rst_gpios = <&gpio1 5 GPIO_PULL_DOWN>;
+		src_en1_gpios = <&gpio1 3 GPIO_PULL_DOWN>;
+		src_en2_gpios = <&gpio0 19 GPIO_PULL_DOWN>;
+		screen_reset_gpios = <&gpio0 25 GPIO_PULL_DOWN>;
+		boost_en_gpios = <&gpio0 30 GPIO_PULL_DOWN>;
 		display_dc_gpios = <&gpio1 6 GPIO_PULL_DOWN>;
 		display_cs_gpios = <&gpio1 7 GPIO_PULL_DOWN>;
 		accel_int_gpios = <&gpio0 16 GPIO_ACTIVE_HIGH>;
@@ -184,18 +185,6 @@
 &pwm0 {
     status = "okay";
     pinctrl-0 = <&pwm0_default>;
-    pinctrl-names = "default";
-};
-
-&pwm1 {
-    status = "okay";
-    pinctrl-0 = <&pwm1_default>;
-    pinctrl-names = "default";
-};
-
-&pwm2 {
-    status = "okay";
-    pinctrl-0 = <&pwm2_default>;
     pinctrl-names = "default";
 };
 

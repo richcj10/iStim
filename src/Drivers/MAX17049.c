@@ -56,8 +56,6 @@ void max17049_writeRegister(uint8_t reg, uint16_t data)
 
 uint8_t max17049_begin(uint8_t deviceAddress)
 {
-    uint8_t buffer[1];
-    
     _deviceAddress = deviceAddress;
     
     /* Verify device presence by reading version register */
@@ -332,10 +330,10 @@ uint8_t max17049_getHealthPercentage(void)
 void max17049_printStatus(void)
 {
     printf("=== MAX17049 Battery Status ===\n");
-    printf("Voltage:     %.2fV\n", max17049_getPackVoltage());
-    printf("Cell Voltage: %.2fV\n", max17049_getCellVoltage());
+    printf("Voltage:     %.2fV\n", (double)max17049_getPackVoltage());
+    printf("Cell Voltage: %.2fV\n", (double)max17049_getCellVoltage());
     printf("SOC:         %d%%\n", max17049_getSOCPercentage());
-    printf("Temperature: %.1f°C\n", max17049_getTemperature());
+    printf("Temperature: %.1f°C\n", (double)max17049_getTemperature());
     printf("Health:      %d%%\n", max17049_getHealthPercentage());
     printf("Status:      0x%04x\n", max17049_getStatus());
     printf("RCOMP:       0x%02x\n", max17049_getRCOMP());
