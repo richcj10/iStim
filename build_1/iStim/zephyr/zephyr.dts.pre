@@ -765,8 +765,8 @@
     };
     qdec0_default: qdec0_default {
         group1 {
-            psels = <((((((1) * 32U) + (6)) & 0x1FFU) << 0U) | ((26U & 0xFFU) << 24U))>,
-                    <((((((1) * 32U) + (7)) & 0x1FFU) << 0U) | ((27U & 0xFFU) << 24U))>;
+            psels = <((((((0) * 32U) + (1)) & 0x1FFU) << 0U) | ((26U & 0xFFU) << 24U))>,
+                    <((((((0) * 32U) + (27)) & 0x1FFU) << 0U) | ((27U & 0xFFU) << 24U))>;
             bias-pull-up;
         };
     };
@@ -817,10 +817,10 @@
   rst_gpios = <&gpio1 5 (1 << 5)>;
   src_en1_gpios = <&gpio1 3 (1 << 5)>;
   src_en2_gpios = <&gpio0 19 (1 << 5)>;
-  screen_reset_gpios = <&gpio0 25 (1 << 5)>;
+  screen_reset_gpios = <&gpio0 25 (1 << 4)>;
   boost_en_gpios = <&gpio0 30 (1 << 5)>;
   display_dc_gpios = <&gpio1 6 (1 << 5)>;
-  display_cs_gpios = <&gpio1 7 (1 << 5)>;
+  display_cs_gpios = <&gpio1 7 (1 << 4)>;
   accel_int_gpios = <&gpio0 16 (0 << 0)>;
  };
 };
@@ -990,5 +990,20 @@ zephyr_udc0: &usbd {
 };
 # 0 "<command-line>" 2
 # 1 "C:/Repo/Nrf52/iStim/iStim_nrf52833.overlay" 1
+# 14 "C:/Repo/Nrf52/iStim/iStim_nrf52833.overlay"
+/ {
+ chosen {
+  zephyr,console = &cdc_acm_uart;
+ };
+};
+
+&usbd {
+ compatible = "nordic,nrf-usbd";
+ status = "okay";
+
+ cdc_acm_uart: cdc_acm_uart {
+  compatible = "zephyr,cdc-acm-uart";
+ };
+};
 # 0 "<command-line>" 2
 # 1 "C:/ncs/v3.1.0/zephyr/misc/empty_file.c"

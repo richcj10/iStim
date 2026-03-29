@@ -57,8 +57,10 @@ void InitIO(){
     gpio_pin_configure_dt(&BoostEn, GPIO_OUTPUT_INACTIVE);
     
     // Display (DT010ATFT) I/O initialization
-    gpio_pin_configure_dt(&DisplayDC, GPIO_OUTPUT_INACTIVE);   // Data/Command pin (inactive = command mode)
-    gpio_pin_configure_dt(&DisplayCS, GPIO_OUTPUT_INACTIVE);   // Chip Select pin (inactive = deselected)
+    int ret_dc = gpio_pin_configure_dt(&DisplayDC, GPIO_OUTPUT_INACTIVE);   // Data/Command pin (inactive = command mode)
+    int ret_cs = gpio_pin_configure_dt(&DisplayCS, GPIO_OUTPUT_ACTIVE);   // Chip Select pin (inactive = deselected)
+    printf("[IO] DisplayDC config result: %d (ready: %d)\n", ret_dc, device_is_ready(DisplayDC.port));
+    printf("[IO] DisplayCS config result: %d (ready: %d)\n", ret_cs, device_is_ready(DisplayCS.port));
 }
 
 char ReadTrigger(){
@@ -128,9 +130,9 @@ void WriteDacLoad(char state){ //Active LOW - Pulse to load new value into DAC o
 
 void WriteScreenReset(char state){ //Active High - Hold display in RESET state
     if(state){
-        gpio_pin_set_dt(&ScreenReset, 1);
-    } else {
         gpio_pin_set_dt(&ScreenReset, 0);
+    } else {
+        gpio_pin_set_dt(&ScreenReset, 1);
     }
 }
 
@@ -210,10 +212,13 @@ void WriteSrcEn2(char state){
 
 void WriteDisplayDC(char state){  // Data/Command pin control on P1.06
     // Active High: 1 = Data mode, 0 = Command mode
+    int ret;
     if(state){
-        gpio_pin_set_dt(&DisplayDC, 1);
+        ret = gpio_pin_set_dt(&DisplayDC, 1);
+        printf("[DC] Set HIGH (data mode): %d\n", ret);
     } else {
-        gpio_pin_set_dt(&DisplayDC, 0);
+        ret = gpio_pin_set_dt(&DisplayDC, 0);
+        printf("[DC] Set LOW (command mode): %d\n", ret);
     }
 }
 

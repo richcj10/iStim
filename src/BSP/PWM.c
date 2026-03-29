@@ -52,6 +52,9 @@ int InitPWM(void)
     
     printf("PWM: PWM0 device is ready\n");
     
+    // Mark as initialized BEFORE setting brightness so SetPWMBrightness() works
+    pwm_initialized = true;
+    
     // Set all channels to default brightness (100%)
     for (int i = 0; i < PWM_CHANNEL_COUNT; i++) {
         ret = SetPWMBrightness((pwm_channel_t)i, 100);
@@ -61,7 +64,6 @@ int InitPWM(void)
         }
     }
     
-    pwm_initialized = true;
     printf("PWM: All channels initialized successfully\n");
     return 0;
 }

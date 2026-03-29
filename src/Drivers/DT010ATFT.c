@@ -19,14 +19,24 @@ static int dt010atft_write_cmd_internal(uint8_t cmd)
 {
     // DC pin LOW for command mode
     WriteDisplayDC(0);
-    return myspi_write(&cmd, 1);
+    // CS LOW to select display
+    WriteDisplayCS(0);
+    int ret = myspi_write(&cmd, 1);
+    // CS HIGH to deselect display
+    WriteDisplayCS(1);
+    return ret;
 }
 
 static int dt010atft_write_data_internal(const uint8_t *data, unsigned char len)
 {
     // DC pin HIGH for data mode
     WriteDisplayDC(1);
-    return myspi_write(data, len);
+    // CS LOW to select display
+    WriteDisplayCS(0);
+    int ret = myspi_write(data, len);
+    // CS HIGH to deselect display
+    WriteDisplayCS(1);
+    return ret;
 }
 
 // ---- Font Data (5x7 ASCII Font Bitmap) ----
@@ -237,6 +247,16 @@ int InitDisplay(void)
     ret = dt010atft_send_cmd(DT010ATFT_CMD_NORON);
     if (ret) return ret;
     
+    // Invert display colors (so black=0x0000 appears black, white=0xFFFF appears white)
+    ret = dt010atft_send_cmd(DT010ATFT_CMD_INVON);
+    if (ret) return ret;
+    
+    // Set display orientation to horizontal (90-degree rotation)
+    // MADCTL = MV|MX (0x20|0x40 = 0x60) for 90-degree clockwise rotation
+    uint8_t madctl_data = DT010ATFT_MADCTL_MV | DT010ATFT_MADCTL_MX;
+    ret = dt010atft_send_cmd_data(DT010ATFT_CMD_MADCTL, &madctl_data, 1);
+    if (ret) return ret;
+    
     // Turn display on
     ret = dt010atft_send_cmd(DT010ATFT_CMD_DISPON);
     if (ret) return ret;
@@ -299,14 +319,24 @@ int dt010atft_set_row_addr(uint16_t start_row, uint16_t end_row)
 
 int dt010atft_write_pixels(const uint16_t *pixels, unsigned int count)
 {
-    // Send RAM write command
-    int ret = dt010atft_send_cmd(DT010ATFT_CMD_RAMWR);
-    if (ret) return ret;
+    int ret;
     
-    // Send pixel data
-    // Note: pixels are 16-bit values; we need to send them byte-by-byte
-    // to match our SPI interface (myspi_write expects uint8_t pointer)
-    return dt010atft_write_data_internal((const uint8_t *)pixels, count * 2);
+    // Send RAM write command with DC LOW (command)
+    WriteDisplayDC(0);
+    WriteDisplayCS(0);
+    uint8_t ramwr_cmd = DT010ATFT_CMD_RAMWR;
+    ret = myspi_write(&ramwr_cmd, 1);
+    if (ret) {
+        WriteDisplayCS(1);
+        return ret;
+    }
+    
+    // Switch to data mode (DC HIGH) and send pixel data while CS stays LOW
+    WriteDisplayDC(1);
+    ret = myspi_write((const uint8_t *)pixels, count * 2);
+    WriteDisplayCS(1);  // Release CS after all pixels sent
+    
+    return ret;
 }
 
 int dt010atft_fill_screen(uint16_t color)
@@ -320,6 +350,8 @@ int dt010atft_fill_rect(uint16_t x, uint16_t y, uint16_t width, uint16_t height,
     uint16_t x_end = x + width - 1;
     uint16_t y_end = y + height - 1;
     
+    printf("[DT010] Fill rect at (%d,%d) size %dx%d with color 0x%04x\n", x, y, width, height, color);
+    
     // Clamp to display boundaries
     if (x_end >= DT010ATFT_WIDTH) x_end = DT010ATFT_WIDTH - 1;
     if (y_end >= DT010ATFT_HEIGHT) y_end = DT010ATFT_HEIGHT - 1;
@@ -332,23 +364,35 @@ int dt010atft_fill_rect(uint16_t x, uint16_t y, uint16_t width, uint16_t height,
     if (ret) return ret;
     
     // Fill with color
-    // Total pixels = width * height
     unsigned int pixel_count = width * height;
     uint8_t col_bytes[2];
     col_bytes[0] = (color >> 8) & 0xFF;
     col_bytes[1] = color & 0xFF;
     
+    printf("[DT010] Filling %u pixels with bytes [0x%02x 0x%02x]\n", pixel_count, col_bytes[0], col_bytes[1]);
+    
     // Send RAM write command
     ret = dt010atft_send_cmd(DT010ATFT_CMD_RAMWR);
     if (ret) return ret;
     
-    // Send color data for each pixel
-    // This is simple but not optimized; for better performance consider buffering
+    // Set DC HIGH for data mode
+    WriteDisplayDC(1);
+    // Set CS LOW to select display
+    WriteDisplayCS(0);
+    
+    // Send color data for all pixels in one batch
     for (unsigned int i = 0; i < pixel_count; i++) {
-        ret = dt010atft_write_data_internal(col_bytes, 2);
-        if (ret) return ret;
+        ret = myspi_write(col_bytes, 2);
+        if (ret) {
+            WriteDisplayCS(1);  // Deselect on error
+            return ret;
+        }
     }
     
+    // Set CS HIGH to deselect display
+    WriteDisplayCS(1);
+    
+    printf("[DT010] Fill complete\n");
     return 0;
 }
 
@@ -430,23 +474,25 @@ int dt010atft_write_char(uint16_t x, uint16_t y, char character)
     if (ret) return ret;
     
     // Write character bitmap
-    // Font is stored column-major (5 bytes = 5 columns, each column is 7 pixels)
+    // Font is stored column-major (5 bytes = 5 columns, each byte is 7 pixels tall)
+    // But display fills in row-major order, so we need to reorder
     uint16_t pixel_buffer[DT010ATFT_FONT_WIDTH * DT010ATFT_FONT_HEIGHT];
-    int buffer_idx = 0;
     
-    // Process each column of the character
-    for (int col = 0; col < DT010ATFT_FONT_WIDTH; col++) {
-        uint8_t col_data = char_data[col];
-        
-        // Process each bit (row) in the column
-        for (int row = 0; row < DT010ATFT_FONT_HEIGHT; row++) {
+    // Fill buffer in row-major order (left-to-right, top-to-bottom)
+    for (int row = 0; row < DT010ATFT_FONT_HEIGHT; row++) {
+        for (int col = 0; col < DT010ATFT_FONT_WIDTH; col++) {
+            uint8_t col_data = char_data[col];
+            int buffer_idx = row * DT010ATFT_FONT_WIDTH + col;
+            
             if (col_data & (1 << row)) {
-                pixel_buffer[buffer_idx++] = text_color.fg_color;
+                pixel_buffer[buffer_idx] = text_color.fg_color;
             } else {
-                pixel_buffer[buffer_idx++] = text_color.bg_color;
+                pixel_buffer[buffer_idx] = text_color.bg_color;
             }
         }
     }
+    
+
     
     // Write pixel data
     return dt010atft_write_pixels(pixel_buffer, DT010ATFT_FONT_WIDTH * DT010ATFT_FONT_HEIGHT);
@@ -477,7 +523,6 @@ int dt010atft_write_text(uint16_t x, uint16_t y, const char *text)
         
         text++;
     }
-    
     return 0;
 }
 
@@ -553,6 +598,7 @@ int dt010atft_draw_sprite_transparent(uint16_t x, uint16_t y, uint16_t width, ui
     
     // Write sprite data
     WriteDisplayDC(1);  // Ensure DC is HIGH for data
+    WriteDisplayCS(0);  // Select display for pixel data
     
     // Write pixels one by one, skipping transparent ones
     for (unsigned int i = 0; i < (width * height); i++) {
@@ -562,10 +608,14 @@ int dt010atft_draw_sprite_transparent(uint16_t x, uint16_t y, uint16_t width, ui
             pixel_bytes[0] = (color >> 8) & 0xFF;
             pixel_bytes[1] = color & 0xFF;
             ret = myspi_write(pixel_bytes, 2);
-            if (ret) return ret;
+            if (ret) {
+                WriteDisplayCS(1);  // Deselect on error
+                return ret;
+            }
         }
     }
     
+    WriteDisplayCS(1);  // Deselect display after all pixels written
     return 0;
 }
 

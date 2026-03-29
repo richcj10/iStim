@@ -9,6 +9,7 @@
 #include <math.h>
 
  #include "BSP/UART.h"
+#include "BSP/USB_UART.h"
 #include "BSP/IO.h"
 #include "BSP/Encoder.h"
 #include "BSP/I2C.h"
@@ -82,20 +83,26 @@ int main(void)
         // Wait for the HFCLK to start
     }
 
-    printf("\n=== iStim v2 Startup ===\n");
-
-    /* ---- BSP Initialization ---- */
-    printf("[INIT] Initializing I/O...\n");
-    InitIO();
     
-    printf("[INIT] Initializing UART...\n");
+
+    // /* ---- BSP Initialization ---- */
+    // printf("[INIT] Initializing I/O...\n");
+    InitIO();
+    WriteDisplayCS(1);
+    
+    //printf("[INIT] Initializing UART...\n");
     SetupUart();
+    printf("\n=== iStim v2 Startup ===\n");
+    
+    printf("[INIT] Initializing USB UART (CDC ACM)...\n");
+    InitUSBUART();
     
     printf("[INIT] Initializing Encoder...\n");
     InitEncoder();
     
     printf("[INIT] Initializing I2C...\n");
     InitI2C();
+    WriteDisplayCS(0);
     
     printf("[INIT] Initializing SPI...\n");
     InitSPI();
@@ -107,7 +114,7 @@ int main(void)
     RegisterAccelInterrupt(accel_motion_callback, NULL);
     EnableAccelInterrupt();
     printf("[OK] Motion interrupt enabled\n");
-
+    WriteDisplayCS(1);
     /* ---- Power Delivery Setup ---- */
     printf("[INIT] Initializing USB PD (STUSB4500)...\n");
     if(stusb4500_begin(0x2B))
@@ -135,7 +142,7 @@ int main(void)
     /* ---- DAC Setup ---- */
     printf("[INIT] Initializing DAC (LT125S)...\n");
     LT125S_Init();
-
+    WriteDisplayCS(0);
     /* ---- Display Setup ---- */
     printf("[INIT] Display reset sequence...\n");
     WriteScreenReset(1);  // Hold display in RESET
@@ -143,40 +150,54 @@ int main(void)
     WriteScreenReset(0);  // Release from RESET
     k_msleep(100);
 
+    InitDisplay();
+
     printf("[INIT] Initializing Display Driver...\n");
     dt010atft_set_display_on(1);  /* Enable display */
     k_msleep(100);
 
     /* ---- Display Welcome Screen ---- */
     printf("[INIT] Displaying welcome screen...\n");
-    dt010atft_fill_screen(DT010ATFT_COLOR_BLACK);  /* Clear screen */
+    dt010atft_fill_screen(DT010ATFT_COLOR_BLACK);  /* Clear screen to black */
+    k_msleep(50);  /* Wait for fill to complete */
     
-    /* Display "Hello World" */
+    /* Display "Hello World" in white */
     dt010atft_set_text_color(DT010ATFT_COLOR_WHITE, DT010ATFT_COLOR_BLACK);
-    dt010atft_write_text(50, 50, "Hello World!");
+    dt010atft_write_text(10, 10, "Hello");
     
-    /* Display battery info on screen */
+    /* Display battery info on screen in white */
     uint8_t batt_soc = max17049_getSOCPercentage();
     float batt_volt = max17049_getPackVoltage();
     char batt_str[32];
-    dt010atft_set_text_color(DT010ATFT_COLOR_GREEN, DT010ATFT_COLOR_BLACK);
-    snprintf(batt_str, sizeof(batt_str), "Batt: %.2fV (%d%%)", (double)batt_volt, batt_soc);
-    dt010atft_write_text(50, 100, batt_str);
+    dt010atft_set_text_color(DT010ATFT_COLOR_WHITE, DT010ATFT_COLOR_BLACK);
+    snprintf(batt_str, sizeof(batt_str), "Batt:%.2fV %d%%", (double)batt_volt, batt_soc);
+    dt010atft_write_text(10, 30, batt_str);
+    
+    printf("[INIT] Display configured\n");
     
     /* ---- Power Enable ---- */
     printf("[INIT] Enabling 5V and output...\n");
     Write5VEnable(1);
     WriteOutputKill(1);
 
-    /* ---- PWM Backlight Init ---- */
+    // /* ---- PWM Backlight Init ---- */
     printf("[INIT] Initializing Backlight PWM...\n");
     InitPWM();
     SetBacklightBrightness(backlightBrightness);
 
-    printf("[OK] iStim v2 Ready\n");
+    printf("[OK] iStim v2 Ready - entering main loop\n");
     printf("=======================\n\n");
+    fflush(stdout);
 
-    EncoderService();
+    // Keep main alive - threads continue running
+    printf("[MAIN] About to enter main loop\n");
+    fflush(stdout);
+    
+    while (true) {
+        //printf("[MAIN] Heartbeat\n");
+        fflush(stdout);
+        k_msleep(10);
+    }
 
     return 0;
 }
@@ -193,23 +214,26 @@ void Control_task_thread(void* pvParameter)
     static int8_t fadingDirection = 1;  /* 1 = increasing, -1 = decreasing */
     
     printf("[THREAD] Control task started\n");
+    fflush(stdout);
     
     while (true)
     { 
         uint32_t currentMs = k_uptime_get();  /* Get current system time in ms */
+        //printf("[THREAD] Control task loop iteration\n");
+        //fflush(stdout);
         
-        /* ---- Encoder Service ---- */
-        EncoderService();
+        // /* ---- Encoder Service ---- */
+        // EncoderService();
 
-        /* ---- Accelerometer Reading ---- */
-        float x, y, z;
-        lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
+        // /* ---- Accelerometer Reading ---- */
+        // float x, y, z;
+        // lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
 
-        /* ---- Trigger Button (Stimulation) ---- */
+        // /* ---- Trigger Button (Stimulation) ---- */
         bool triggerPressed = ReadTrigger();
         if(triggerPressed && !previousTriggerState)
         {
-            printf("[BTN] Trigger Pressed! Encoder Pos: %d\n", GetEncoderPosition());
+             printf("[BTN] Trigger Pressed! Encoder Pos: %d\n", GetEncoderPosition());
         }
         previousTriggerState = triggerPressed;
 
@@ -267,7 +291,7 @@ void Control_task_thread(void* pvParameter)
         /* ---- Battery Voltage Reporting (Every 2 seconds) ---- */
         if((currentMs - lastBatteryUpdateMs) >= 2000)
         {
-            lastBatteryUpdateMs = currentMs;
+/*             lastBatteryUpdateMs = currentMs;
             float batteryVoltage = max17049_getPackVoltage();
             uint8_t batterySOC = max17049_getSOCPercentage();
             float batteryTemp = max17049_getTemperature();
@@ -275,34 +299,34 @@ void Control_task_thread(void* pvParameter)
             printf("[BATT] Voltage: %.2fV | SOC: %d%% | Temp: %.1f°C\n", 
                    (double)batteryVoltage, batterySOC, (double)batteryTemp);
             
-            /* Update display with battery info */
+            // Update display with battery info 
             char batt_str[64];
             snprintf(batt_str, sizeof(batt_str), "Batt: %.2fV (%d%%) T:%.0fC BL:%d%%", 
                      (double)batteryVoltage, batterySOC, (double)batteryTemp, backlightBrightness);
             dt010atft_set_text_color(DT010ATFT_COLOR_YELLOW, DT010ATFT_COLOR_BLACK);
-            dt010atft_write_text(0, 200, batt_str);
+            dt010atft_write_text(0, 200, batt_str); */
         }
 
         /* ---- STUSB4500 Status Reporting (Every 5 seconds) ---- */
         if((currentMs - lastStatusUpdateMs) >= 5000)
         {
             lastStatusUpdateMs = currentMs;
-            printf("[USB-PD] Status Report:\n");
-            printf("  PDO Count: %d\n", stusb4500_getPdoNumber());
-            printf("  PDO1: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(1), (double)stusb4500_getCurrent(1));
-            printf("  PDO2: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(2), (double)stusb4500_getCurrent(2));
-            printf("  PDO3: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(3), (double)stusb4500_getCurrent(3));
+            // printf("[USB-PD] Status Report:\n");
+            // printf("  PDO Count: %d\n", stusb4500_getPdoNumber());
+            // printf("  PDO1: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(1), (double)stusb4500_getCurrent(1));
+            // printf("  PDO2: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(2), (double)stusb4500_getCurrent(2));
+            // printf("  PDO3: %.1fV @ %.2fA\n", (double)stusb4500_getVoltage(3), (double)stusb4500_getCurrent(3));
         }
 
-        /* ---- Main Processing Delay ---- */
+        // /* ---- Main Processing Delay ---- */
         k_msleep(SLEEP_TIME_MS);
         
-        /* ---- DAC Output Test ---- */
-        static int k = 0;
-        LT125S_SetOutput(k);
-        k += 100;
-        if(k > 4095)
-            k = 0;
+        // /* ---- DAC Output Test ---- */
+        // static int k = 0;
+        // LT125S_SetOutput(k);
+        // k += 100;
+        // if(k > 4095)
+        //     k = 0;
         
         k_yield();
     }
@@ -313,6 +337,7 @@ void Control_task_thread(void* pvParameter)
 void EventHandlingThread(void* pvParameters)
 {
     printf("[THREAD] Event handling thread started\n");
+    fflush(stdout);
     
     uint32_t lastHealthCheckMs = 0;
     uint32_t lastAccelLogMs = 0;
@@ -321,7 +346,8 @@ void EventHandlingThread(void* pvParameters)
     {
         uint32_t currentMs = k_uptime_get();
         
-        /* ---- Motion Interrupt Event Detection ---- */
+        // Comment out all the uninitialized calls for now
+        // /* ---- Motion Interrupt Event Detection ---- */
         if(motionEventOccurred)
         {
             motionEventOccurred = false;
@@ -339,50 +365,50 @@ void EventHandlingThread(void* pvParameters)
             }
         }
         
-        /* ---- Accelerometer Monitoring (Every 500ms) ---- */
-        if((currentMs - lastAccelLogMs) >= 500)
-        {
-            lastAccelLogMs = currentMs;
-            float x, y, z;
-            lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
-            printf("[ACCEL] X: %+6.2f  Y: %+6.2f  Z: %+6.2f mg\n", (double)x, (double)y, (double)z);
-            
-            /* Calculate magnitude for motion detection */
-            float magnitude = sqrtf(x*x + y*y + z*z);
-            if(magnitude > 2000.0f)  /* High motion threshold */
-            {
-                printf("[MOTION] High motion detected: %.1f mg\n", (double)magnitude);
-            }
-        }
+        // /* ---- Accelerometer Monitoring (Every 500ms) ---- */
+        // if((currentMs - lastAccelLogMs) >= 500)
+        // {
+        //     lastAccelLogMs = currentMs;
+        //     float x, y, z;
+        //     lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
+        //     printf("[ACCEL] X: %+6.2f  Y: %+6.2f  Z: %+6.2f mg\n", (double)x, (double)y, (double)z);
+        //     
+        //     /* Calculate magnitude for motion detection */
+        //     float magnitude = sqrtf(x*x + y*y + z*z);
+        //     if(magnitude > 2000.0f)  /* High motion threshold */
+        //     {
+        //         printf("[MOTION] High motion detected: %.1f mg\n", (double)magnitude);
+        //     }
+        // }
         
-        /* ---- Battery Health Check (Every 10 seconds) ---- */
-        if((currentMs - lastHealthCheckMs) >= 10000)
-        {
-            lastHealthCheckMs = currentMs;
-            
-            float voltage = max17049_getPackVoltage();
-            uint8_t soc = max17049_getSOCPercentage();
-            float temp = max17049_getTemperature();
-            
-            /* Health monitoring */
-            if(max17049_isBatteryLow())
-            {
-                printf("[BATT-WARN] LOW BATTERY! SOC: %d%% | Voltage: %.2fV\n", soc, (double)voltage);
-                /* Could trigger low power mode here */
-            }
-            
-            if(!max17049_isBatteryHealthy())
-            {
-                printf("[BATT-ERR] Battery health compromised!\n");
-                printf("  Voltage: %.2fV (expect 7.0-8.4V)\n", (double)voltage);
-                printf("  Temp: %.1f°C (expect -10 to +60°C)\n", (double)temp);
-                printf("  Health: %d%%\n", max17049_getHealthPercentage());
-            }
-            else
-            {
-                printf("[BATT-OK] Battery health green: %d%%\n", max17049_getHealthPercentage());
-            }
-        }
+        // /* ---- Battery Health Check (Every 10 seconds) ---- */
+        // if((currentMs - lastHealthCheckMs) >= 10000)
+        // {
+        //     lastHealthCheckMs = currentMs;
+        //     
+        //     float voltage = max17049_getPackVoltage();
+        //     uint8_t soc = max17049_getSOCPercentage();
+        //     float temp = max17049_getTemperature();
+        //     
+        //     /* Health monitoring */
+        //     if(max17049_isBatteryLow())
+        //     {
+        //         printf("[BATT-WARN] LOW BATTERY! SOC: %d%% | Voltage: %.2fV\n", soc, (double)voltage);
+        //         /* Could trigger low power mode here */
+        //     }
+        //     
+        //     if(!max17049_isBatteryHealthy())
+        //     {
+        //         printf("[BATT-ERR] Battery health compromised!\n");
+        //         printf("  Voltage: %.2fV (expect 7.0-8.4V)\n", (double)voltage);
+        //         printf("  Temp: %.1f°C (expect -10 to +60°C)\n", (double)temp);
+        //         printf("  Health: %d%%\n", max17049_getHealthPercentage());
+        //     }
+        //     else
+        //     {
+        //         printf("[BATT-OK] Battery health green: %d%%\n", max17049_getHealthPercentage());
+        //     }
+        // }
         
         k_msleep(100);
         k_yield();
@@ -416,6 +442,6 @@ void stimProbe_task_thread(void* pvParameter)
 
 }
 
-K_THREAD_DEFINE(control_tid, 1024, Control_task_thread, NULL, NULL, NULL, 4, 0, 0);
-K_THREAD_DEFINE(stimProbe_tid, 1024,stimProbe_task_thread, NULL, NULL, NULL, 2, 0, 0);
-K_THREAD_DEFINE(event_tid, 1024, EventHandlingThread, NULL, NULL, NULL, 6, 0, 0);
+K_THREAD_DEFINE(control_tid, 2048, Control_task_thread, NULL, NULL, NULL, 2, 0, 0);
+//K_THREAD_DEFINE(stimProbe_tid, 1024, stimProbe_task_thread, NULL, NULL, NULL, 3, 0, 0);
+//K_THREAD_DEFINE(event_tid, 2048, EventHandlingThread, NULL, NULL, NULL, 4, 0, 0);

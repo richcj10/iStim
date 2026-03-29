@@ -29,10 +29,10 @@
 		rst_gpios = <&gpio1 5 GPIO_PULL_DOWN>;
 		src_en1_gpios = <&gpio1 3 GPIO_PULL_DOWN>;
 		src_en2_gpios = <&gpio0 19 GPIO_PULL_DOWN>;
-		screen_reset_gpios = <&gpio0 25 GPIO_PULL_DOWN>;
+		screen_reset_gpios = <&gpio0 25 GPIO_PULL_UP>;
 		boost_en_gpios = <&gpio0 30 GPIO_PULL_DOWN>;
 		display_dc_gpios = <&gpio1 6 GPIO_PULL_DOWN>;
-		display_cs_gpios = <&gpio1 7 GPIO_PULL_DOWN>;
+		display_cs_gpios = <&gpio1 7 GPIO_PULL_UP>;
 		accel_int_gpios = <&gpio0 16 GPIO_ACTIVE_HIGH>;
 	};
 };
