@@ -90,13 +90,13 @@
 		};
 
 		button1: button_1 {
-			gpios = <&gpio0 4 (GPIO_ACTIVE_LOW)>;
+			gpios = <&gpio1 4 (GPIO_ACTIVE_HIGH)>;
 			label = "Push button switch 1";
 			zephyr,code = <INPUT_KEY_1>;
 		};
 
 		button2: button_2 {
-			gpios = <&gpio0 2 (GPIO_ACTIVE_LOW)>;
+			gpios = <&gpio1 2 (GPIO_ACTIVE_HIGH)>;
 			label = "Push button switch 2";
 			zephyr,code = <INPUT_KEY_2>;
 		};

@@ -148,10 +148,6 @@ C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/subsys/tracing/CMakeFiles/edit_cache.di
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/subsys/tracing/CMakeFiles/rebuild_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/subsys/usb/CMakeFiles/edit_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/subsys/usb/CMakeFiles/rebuild_cache.dir
-C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/subsys/usb/device/CMakeFiles/edit_cache.dir
-C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/subsys/usb/device/CMakeFiles/rebuild_cache.dir
-C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/subsys/usb/device/class/CMakeFiles/edit_cache.dir
-C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/subsys/usb/device/class/CMakeFiles/rebuild_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/CMakeFiles/edit_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/CMakeFiles/rebuild_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/disk/CMakeFiles/edit_cache.dir
@@ -169,12 +165,8 @@ C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/pcie/CMakeFiles/edit_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/pcie/CMakeFiles/rebuild_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/usb/CMakeFiles/edit_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/usb/CMakeFiles/rebuild_cache.dir
-C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/usb/device/CMakeFiles/edit_cache.dir
-C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/usb/device/CMakeFiles/drivers__usb__device.dir
-C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/usb/device/CMakeFiles/rebuild_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/usb/common/CMakeFiles/edit_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/usb/common/CMakeFiles/rebuild_cache.dir
-C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/usb/common/nrf_usbd_common/CMakeFiles/drivers__usb__common__nrf_usbd_common.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/usb/common/nrf_usbd_common/CMakeFiles/edit_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/usb/common/nrf_usbd_common/CMakeFiles/rebuild_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/usb_c/CMakeFiles/edit_cache.dir
@@ -188,9 +180,6 @@ C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/console/CMakeFiles/rebuild_cach
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/gpio/CMakeFiles/drivers__gpio.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/gpio/CMakeFiles/edit_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/gpio/CMakeFiles/rebuild_cache.dir
-C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/hwinfo/CMakeFiles/drivers__hwinfo.dir
-C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/hwinfo/CMakeFiles/edit_cache.dir
-C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/hwinfo/CMakeFiles/rebuild_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/i2c/CMakeFiles/drivers__i2c.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/i2c/CMakeFiles/edit_cache.dir
 C:/Repo/Nrf52/iStim/build_1/iStim/zephyr/drivers/i2c/CMakeFiles/rebuild_cache.dir

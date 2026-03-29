@@ -96,15 +96,14 @@ float max17049_getPackVoltage(void)
     uint16_t raw = max17049_readRegister(MAX17049_REG_VCELL);
     
     /* VCELL Register Format:
-     * Bit 15-8: ADC value (0-255)
-     * Bit 7-4: Fractional part (0-15)
+     * Bit 15-4: ADC value (13-bit, 0-8191)
      * Bit 3-0: Unused
-     * 
-     * Each LSB = 20mV
-     * Voltage(V) = (raw / 256) * 5.12V
+     * Each LSB = 1.25mV per cell
+     * For 2-cell pack: multiply by 2
+     * Voltage(V) = (ADC_value * 1.25mV * 2) / 1000
      */
     
-    float voltage = (float)raw * (5.12f / 256.0f);
+    float voltage = ((float)(raw >> 4)) * 1.25f * 2.0f / 1000.0f;
     _lastVoltage = raw;
     
     return voltage;

@@ -9,7 +9,6 @@ zephyr_library_include_directories(src/Drivers)
 zephyr_library_include_directories(src/Include)
 target_sources(app PRIVATE
     src/BSP/UART.c;
-    src/BSP/USB_UART.c;
     src/BSP/IO.c
     src/BSP/Encoder.c
     src/BSP/I2C.c

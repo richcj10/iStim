@@ -15,7 +15,7 @@
 		zephyr,sram = &sram0;                        /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:78 */
 		zephyr,flash = &flash0;                      /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:79 */
 		zephyr,code-partition = &slot0_partition;    /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:80 */
-		zephyr,console = &cdc_acm_uart;              /* in ..\..\Repo\Nrf52\iStim\iStim_nrf52833.overlay:16 */
+		zephyr,console = &uart0;                     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:73 */
 		zephyr,shell-uart = &uart0;                  /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:74 */
 		zephyr,uart-mcumgr = &uart0;                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:75 */
 		zephyr,bt-mon-uart = &uart0;                 /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:76 */
@@ -606,7 +606,7 @@
 
 		/* node '/soc/usbd@40027000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:511 */
 		usbd: zephyr_udc0: usbd@40027000 {
-			compatible = "nordic,nrf-usbd"; /* in ..\..\Repo\Nrf52\iStim\iStim_nrf52833.overlay:21 */
+			compatible = "nordic,nrf-usbd"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:192 */
 			reg = < 0x40027000 0x1000 >;    /* in zephyr\dts\arm\nordic\nrf52833.dtsi:513 */
 			interrupts = < 0x27 0x1 >;      /* in zephyr\dts\arm\nordic\nrf52833.dtsi:514 */
 			num-bidir-endpoints = < 0x1 >;  /* in zephyr\dts\arm\nordic\nrf52833.dtsi:515 */
@@ -614,12 +614,7 @@
 			num-out-endpoints = < 0x7 >;    /* in zephyr\dts\arm\nordic\nrf52833.dtsi:517 */
 			num-isoin-endpoints = < 0x1 >;  /* in zephyr\dts\arm\nordic\nrf52833.dtsi:518 */
 			num-isoout-endpoints = < 0x1 >; /* in zephyr\dts\arm\nordic\nrf52833.dtsi:519 */
-			status = "okay";                /* in ..\..\Repo\Nrf52\iStim\iStim_nrf52833.overlay:22 */
-
-			/* node '/soc/usbd@40027000/cdc_acm_uart' defined in ..\..\Repo\Nrf52\iStim\iStim_nrf52833.overlay:24 */
-			cdc_acm_uart: cdc_acm_uart {
-				compatible = "zephyr,cdc-acm-uart"; /* in ..\..\Repo\Nrf52\iStim\iStim_nrf52833.overlay:25 */
-			};
+			status = "okay";                /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:193 */
 		};
 
 		/* node '/soc/uart@40028000' defined in zephyr\dts\arm\nordic\nrf52833.dtsi:523 */
@@ -851,14 +846,14 @@
 
 		/* node '/buttons/button_1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:92 */
 		button1: button_1 {
-			gpios = < &gpio0 0x4 0x1 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:93 */
+			gpios = < &gpio1 0x4 0x0 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:93 */
 			label = "Push button switch 1"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:94 */
 			zephyr,code = < 0x2 >;          /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:95 */
 		};
 
 		/* node '/buttons/button_2' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:98 */
 		button2: button_2 {
-			gpios = < &gpio0 0x2 0x1 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:99 */
+			gpios = < &gpio1 0x2 0x0 >;     /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:99 */
 			label = "Push button switch 2"; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:100 */
 			zephyr,code = < 0x3 >;          /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim.dts:101 */
 		};

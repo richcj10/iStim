@@ -9,7 +9,6 @@
 #include <math.h>
 
  #include "BSP/UART.h"
-#include "BSP/USB_UART.h"
 #include "BSP/IO.h"
 #include "BSP/Encoder.h"
 #include "BSP/I2C.h"
@@ -93,10 +92,6 @@ int main(void)
     //printf("[INIT] Initializing UART...\n");
     SetupUart();
     printf("\n=== iStim v2 Startup ===\n");
-    
-    printf("[INIT] Initializing USB UART (CDC ACM)...\n");
-    InitUSBUART();
-    
     printf("[INIT] Initializing Encoder...\n");
     InitEncoder();
     
@@ -219,15 +214,15 @@ void Control_task_thread(void* pvParameter)
     while (true)
     { 
         uint32_t currentMs = k_uptime_get();  /* Get current system time in ms */
-        //printf("[THREAD] Control task loop iteration\n");
-        //fflush(stdout);
+        printf("[THREAD] Control task loop iteration\n");
+        fflush(stdout);
         
         // /* ---- Encoder Service ---- */
         // EncoderService();
 
         // /* ---- Accelerometer Reading ---- */
-        // float x, y, z;
-        // lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
+        float x, y, z;
+        lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
 
         // /* ---- Trigger Button (Stimulation) ---- */
         bool triggerPressed = ReadTrigger();
@@ -291,7 +286,7 @@ void Control_task_thread(void* pvParameter)
         /* ---- Battery Voltage Reporting (Every 2 seconds) ---- */
         if((currentMs - lastBatteryUpdateMs) >= 2000)
         {
-/*             lastBatteryUpdateMs = currentMs;
+                         lastBatteryUpdateMs = currentMs;
             float batteryVoltage = max17049_getPackVoltage();
             uint8_t batterySOC = max17049_getSOCPercentage();
             float batteryTemp = max17049_getTemperature();
@@ -304,7 +299,7 @@ void Control_task_thread(void* pvParameter)
             snprintf(batt_str, sizeof(batt_str), "Batt: %.2fV (%d%%) T:%.0fC BL:%d%%", 
                      (double)batteryVoltage, batterySOC, (double)batteryTemp, backlightBrightness);
             dt010atft_set_text_color(DT010ATFT_COLOR_YELLOW, DT010ATFT_COLOR_BLACK);
-            dt010atft_write_text(0, 200, batt_str); */
+            dt010atft_write_text(0, 200, batt_str); 
         }
 
         /* ---- STUSB4500 Status Reporting (Every 5 seconds) ---- */

@@ -156,11 +156,8 @@ int InitDisplay(void)
     // Initialize underlying SPI peripheral
     ret = InitSPI();
     if (ret) {
-        printf("Failed to initialize SPI: %d\n", ret);
         return ret;
     }
-    
-    printf("DT010ATFT: SPI initialized\n");
     
     // Perform display hardware reset (optional, can be GPIO-controlled)
     // Usually: pull reset low for ~100ms, then high
@@ -265,11 +262,9 @@ int InitDisplay(void)
     // Initialize PWM backlight control via BSP
     ret = InitPWM();
     if (ret) {
-        printf("DT010ATFT: PWM initialization failed\n");
         return ret;
     }
     
-    printf("DT010ATFT: Initialized successfully\n");
     return 0;
 }
 
@@ -350,8 +345,6 @@ int dt010atft_fill_rect(uint16_t x, uint16_t y, uint16_t width, uint16_t height,
     uint16_t x_end = x + width - 1;
     uint16_t y_end = y + height - 1;
     
-    printf("[DT010] Fill rect at (%d,%d) size %dx%d with color 0x%04x\n", x, y, width, height, color);
-    
     // Clamp to display boundaries
     if (x_end >= DT010ATFT_WIDTH) x_end = DT010ATFT_WIDTH - 1;
     if (y_end >= DT010ATFT_HEIGHT) y_end = DT010ATFT_HEIGHT - 1;
@@ -368,8 +361,6 @@ int dt010atft_fill_rect(uint16_t x, uint16_t y, uint16_t width, uint16_t height,
     uint8_t col_bytes[2];
     col_bytes[0] = (color >> 8) & 0xFF;
     col_bytes[1] = color & 0xFF;
-    
-    printf("[DT010] Filling %u pixels with bytes [0x%02x 0x%02x]\n", pixel_count, col_bytes[0], col_bytes[1]);
     
     // Send RAM write command
     ret = dt010atft_send_cmd(DT010ATFT_CMD_RAMWR);
@@ -392,7 +383,6 @@ int dt010atft_fill_rect(uint16_t x, uint16_t y, uint16_t width, uint16_t height,
     // Set CS HIGH to deselect display
     WriteDisplayCS(1);
     
-    printf("[DT010] Fill complete\n");
     return 0;
 }
 

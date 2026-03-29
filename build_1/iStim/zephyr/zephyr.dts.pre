@@ -878,13 +878,13 @@
   };
 
   button1: button_1 {
-   gpios = <&gpio0 4 ((1 << 0))>;
+   gpios = <&gpio1 4 ((0 << 0))>;
    label = "Push button switch 1";
    zephyr,code = <2>;
   };
 
   button2: button_2 {
-   gpios = <&gpio0 2 ((1 << 0))>;
+   gpios = <&gpio1 2 ((0 << 0))>;
    label = "Push button switch 2";
    zephyr,code = <3>;
   };
@@ -990,20 +990,5 @@ zephyr_udc0: &usbd {
 };
 # 0 "<command-line>" 2
 # 1 "C:/Repo/Nrf52/iStim/iStim_nrf52833.overlay" 1
-# 14 "C:/Repo/Nrf52/iStim/iStim_nrf52833.overlay"
-/ {
- chosen {
-  zephyr,console = &cdc_acm_uart;
- };
-};
-
-&usbd {
- compatible = "nordic,nrf-usbd";
- status = "okay";
-
- cdc_acm_uart: cdc_acm_uart {
-  compatible = "zephyr,cdc-acm-uart";
- };
-};
 # 0 "<command-line>" 2
 # 1 "C:/ncs/v3.1.0/zephyr/misc/empty_file.c"
