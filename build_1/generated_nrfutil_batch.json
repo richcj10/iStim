@@ -12,13 +12,6 @@
         "type": "program",
         "verify": "VERIFY_READ"
       }
-    },
-    {
-      "core": "NRFDL_DEVICE_CORE_APPLICATION",
-      "operation": {
-        "option": "RESET_SYSTEM",
-        "type": "reset"
-      }
     }
   ]
 }

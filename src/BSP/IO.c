@@ -2,6 +2,7 @@
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>
+#include <stdio.h>
 
 static const struct gpio_dt_spec TrgSW = GPIO_DT_SPEC_GET(DT_ALIAS(trigger), gpios);
 static const struct gpio_dt_spec Sw1 = GPIO_DT_SPEC_GET(DT_ALIAS(sw1), gpios);
@@ -25,6 +26,16 @@ static const struct gpio_dt_spec SrcEn2 = GPIO_DT_SPEC_GET(ZU, src_en2_gpios);
 static const struct gpio_dt_spec ScreenReset = GPIO_DT_SPEC_GET(ZU, screen_reset_gpios);
 static const struct gpio_dt_spec BoostEn = GPIO_DT_SPEC_GET(ZU, boost_en_gpios);
 
+// Display (DT010ATFT) GPIO pins
+static const struct gpio_dt_spec DisplayDC = GPIO_DT_SPEC_GET(ZU, display_dc_gpios);
+static const struct gpio_dt_spec DisplayCS = GPIO_DT_SPEC_GET(ZU, display_cs_gpios);
+
+// Accelerometer interrupt GPIO (P0.16)
+static const struct gpio_dt_spec AccelInt = GPIO_DT_SPEC_GET(ZU, accel_int_gpios);
+static struct gpio_callback accel_callback_data;
+static gpio_callback_t user_callback = NULL;
+static void *user_callback_data = NULL;
+
 void InitIO(){
     gpio_pin_configure_dt(&TrgSW, GPIO_INPUT);
     gpio_pin_configure_dt(&Sw1, GPIO_INPUT);
@@ -44,6 +55,10 @@ void InitIO(){
     gpio_pin_configure_dt(&SrcEn2, GPIO_OUTPUT_INACTIVE);
     gpio_pin_configure_dt(&ScreenReset, GPIO_OUTPUT_ACTIVE); //Hold display in RESET state (Active High)
     gpio_pin_configure_dt(&BoostEn, GPIO_OUTPUT_INACTIVE);
+    
+    // Display (DT010ATFT) I/O initialization
+    gpio_pin_configure_dt(&DisplayDC, GPIO_OUTPUT_INACTIVE);   // Data/Command pin (inactive = command mode)
+    gpio_pin_configure_dt(&DisplayCS, GPIO_OUTPUT_INACTIVE);   // Chip Select pin (inactive = deselected)
 }
 
 char ReadTrigger(){
@@ -189,4 +204,135 @@ void WriteSrcEn2(char state){
     } else {
         gpio_pin_set_dt(&SrcEn2, 0);
     }
+}
+
+// ---- Display (DT010ATFT) I/O Functions ----
+
+void WriteDisplayDC(char state){  // Data/Command pin control on P1.06
+    // Active High: 1 = Data mode, 0 = Command mode
+    if(state){
+        gpio_pin_set_dt(&DisplayDC, 1);
+    } else {
+        gpio_pin_set_dt(&DisplayDC, 0);
+    }
+}
+
+void WriteDisplayCS(char state){  // Chip Select pin control on P1.07
+    // Active Low: 0 = Selected, 1 = Deselected (typical SPI CS behavior)
+    if(state){
+        gpio_pin_set_dt(&DisplayCS, 1);
+    } else {
+        gpio_pin_set_dt(&DisplayCS, 0);
+    }
+}
+
+// ---- Accelerometer Interrupt Functions ----
+
+/**
+ * Internal interrupt handler - called by Zephyr when interrupt occurs
+ */
+static void accel_interrupt_handler(const struct device *dev, struct gpio_callback *cb, uint32_t pins)
+{
+    (void)dev;     // Unused
+    (void)cb;      // Unused
+    (void)pins;    // Unused
+    
+    // Call user's callback if registered
+    if (user_callback != NULL) {
+        user_callback(user_callback_data);
+    }
+}
+
+int RegisterAccelInterrupt(gpio_callback_t callback, void *user_data)
+{
+    if (!device_is_ready(AccelInt.port)) {
+        printf("AccelInt: GPIO device not ready\n");
+        return -ENODEV;
+    }
+    
+    if (callback == NULL) {
+        printf("AccelInt: Callback cannot be NULL\n");
+        return -EINVAL;
+    }
+    
+    // Store user callback and data
+    user_callback = callback;
+    user_callback_data = user_data;
+    
+    // Configure pin as input with internal pull-down
+    int ret = gpio_pin_configure_dt(&AccelInt, GPIO_INPUT | GPIO_PULL_DOWN);
+    if (ret) {
+        printf("AccelInt: Failed to configure pin: %d\n", ret);
+        return ret;
+    }
+    
+    // Initialize gpio callback structure
+    gpio_init_callback(&accel_callback_data, accel_interrupt_handler, BIT(AccelInt.pin));
+    
+    // Add callback handler
+    ret = gpio_add_callback(AccelInt.port, &accel_callback_data);
+    if (ret) {
+        printf("AccelInt: Failed to add callback: %d\n", ret);
+        return ret;
+    }
+    
+    printf("AccelInt: Callback registered successfully\n");
+    return 0;
+}
+
+int EnableAccelInterrupt(void)
+{
+    if (!device_is_ready(AccelInt.port)) {
+        printf("AccelInt: GPIO device not ready\n");
+        return -ENODEV;
+    }
+    
+    if (user_callback == NULL) {
+        printf("AccelInt: No callback registered. Call RegisterAccelInterrupt() first\n");
+        return -EINVAL;
+    }
+    
+    // Enable interrupt on falling edge (motion detection)
+    int ret = gpio_pin_interrupt_configure_dt(&AccelInt, GPIO_INT_EDGE_FALLING);
+    if (ret) {
+        printf("AccelInt: Failed to enable interrupt: %d\n", ret);
+        return ret;
+    }
+    
+    printf("AccelInt: Interrupt enabled (falling edge)\n");
+    return 0;
+}
+
+int DisableAccelInterrupt(void)
+{
+    if (!device_is_ready(AccelInt.port)) {
+        printf("AccelInt: GPIO device not ready\n");
+        return -ENODEV;
+    }
+    
+    // Disable interrupt
+    int ret = gpio_pin_interrupt_configure_dt(&AccelInt, GPIO_INT_DISABLE);
+    if (ret) {
+        printf("AccelInt: Failed to disable interrupt: %d\n", ret);
+        return ret;
+    }
+    
+    printf("AccelInt: Interrupt disabled\n");
+    return 0;
+}
+
+int ReadAccelInterrupt(void)
+{
+    if (!device_is_ready(AccelInt.port)) {
+        printf("AccelInt: GPIO device not ready\n");
+        return -ENODEV;
+    }
+    
+    int state = gpio_pin_get_dt(&AccelInt);
+    if (state < 0) {
+        printf("AccelInt: Failed to read pin state: %d\n", state);
+        return state;
+    }
+    
+    return state;
 }

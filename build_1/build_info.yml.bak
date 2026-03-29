@@ -1,4 +1,6 @@
 cmake:
+  application:
+    source-dir: 'C:/ncs/v3.1.0/zephyr/share/sysbuild'
   board:
     name: 'iStim'
     path:
@@ -15,6 +17,7 @@ cmake:
      - 'C:/Repo/Nrf52/iStim/build_1/_sysbuild/empty.conf'
     user-files:
      - 'C:/Repo/Nrf52/iStim/build_1/_sysbuild/empty.conf'
+  sysbuild: 'true'
 version: '0.1.0'
 west:
   command: 'C:\ncs\toolchains\b8b84efebd\opt\bin\Scripts\west build --build-dir c:/Repo/Nrf52/iStim/build_1 c:/Repo/Nrf52/iStim --pristine --board iStim/nrf52833 --sysbuild -- -DCONFIG_DEBUG_OPTIMIZATIONS=y -DCONFIG_DEBUG_THREAD_INFO=y -DBOARD_ROOT=c:/repo/nrf52/istim'

@@ -4,7 +4,7 @@
 #include <zephyr/dt-bindings/gpio/gpio.h>
 
 / {
-	model = "iStim Devic V1 ";
+	model = "iStim Devic V2 ";
 	compatible = "NA,iStim";
 
 	chosen {
@@ -16,21 +16,23 @@
 	};
 
 	zephyr,user {
-		OUTPUT_KILL-gpios = <&gpio0 1 GPIO_PULL_DOWN>;
-		FIVE_VOLT_EN-gpios = <&gpio0 5 GPIO_PULL_DOWN>;
+		OUTPUT_KILL-gpios = <&gpio0 29 GPIO_PULL_DOWN>;
+		FIVE_VOLT_EN-gpios = <&gpio0 7 GPIO_PULL_DOWN>;
 		SNK_EN_1-gpios = <&gpio0 9 GPIO_PULL_DOWN>;
 		SNK_EN_2-gpios = <&gpio0 10 GPIO_PULL_DOWN>;
-		DAC_LOAD-gpios = <&gpio0 16 GPIO_PULL_UP>;
+		DAC_LOAD-gpios = <&gpio0 13 GPIO_PULL_UP>;
 		CHG_STAT_1-gpios = <&gpio0 24 GPIO_PULL_DOWN>;
-		CHG_STAT_2-gpios = <&gpio0 25 GPIO_PULL_DOWN>;
-		USB_ATTACH-gpios = <&gpio1 8 GPIO_PULL_DOWN>;
-		DC_IN_PG-gpios = <&gpio1 9 GPIO_PULL_DOWN>;
+		CHG_STAT_2-gpios = <&gpio0 22 GPIO_PULL_DOWN>;
+		DC_IN_PG-gpios = <&gpio1 8 GPIO_PULL_DOWN>;
 		TRG-gpios = <&gpio0 23 GPIO_PULL_DOWN>;
 		RST-gpios = <&gpio1 5 GPIO_PULL_DOWN>;
 		SRC_EN1-gpios = <&gpio1 3 GPIO_PULL_DOWN>;
 		SRC_EN2-gpios = <&gpio0 19 GPIO_PULL_DOWN>;
-		SCREEN_RESET-gpios = <&gpio0 2 GPIO_PULL_DOWN>;
+		SCREEN_RESET-gpios = <&gpio0 25 GPIO_PULL_DOWN>;
 		BOOST_EN-gpios = <&gpio0 30 GPIO_PULL_DOWN>;
+		display-dc-gpios = <&gpio1 6 GPIO_PULL_DOWN>;
+		display-cs-gpios = <&gpio1 7 GPIO_PULL_DOWN>;
+		accel-int-gpios = <&gpio0 16 GPIO_ACTIVE_HIGH>;
 	};
 };
 
@@ -87,13 +89,13 @@
 		};
 
 		button1: button_1 {
-			gpios = <&gpio0 20 (GPIO_ACTIVE_LOW)>;
+			gpios = <&gpio0 4 (GPIO_ACTIVE_LOW)>;
 			label = "Push button switch 1";
 			zephyr,code = <INPUT_KEY_1>;
 		};
 
 		button2: button_2 {
-			gpios = <&gpio0 21 (GPIO_ACTIVE_LOW)>;
+			gpios = <&gpio0 2 (GPIO_ACTIVE_LOW)>;
 			label = "Push button switch 2";
 			zephyr,code = <INPUT_KEY_2>;
 		};
@@ -151,15 +153,6 @@
 	pinctrl-names = "default", "sleep";
 };
 
-/* Enable UART1 */
-&uart1 {
-    status = "okay";
-    current-speed = <115200>;
-    pinctrl-0 = <&uart1_def>;
-    pinctrl-1 = <&uart1_slp>;
-    pinctrl-names = "default", "sleep";
-};
-
 &i2c0 {
     status = "okay";
     clock-frequency = <I2C_BITRATE_STANDARD>;   /* 400 kHz (use I2C_BITRATE_STANDARD for 100 kHz) */
@@ -186,6 +179,24 @@
         /* Add spi-cpol/spi-cpha here if you need mode 2/3/1 */
         /* spi-cpha; spi-cpol; */
     };
+};
+
+&pwm0 {
+    status = "okay";
+    pinctrl-0 = <&pwm0_default>;
+    pinctrl-names = "default";
+};
+
+&pwm1 {
+    status = "okay";
+    pinctrl-0 = <&pwm1_default>;
+    pinctrl-names = "default";
+};
+
+&pwm2 {
+    status = "okay";
+    pinctrl-0 = <&pwm2_default>;
+    pinctrl-names = "default";
 };
 
 zephyr_udc0: &usbd {

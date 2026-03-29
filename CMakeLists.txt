@@ -6,6 +6,7 @@ project(iStim)
 target_sources(app PRIVATE src/main.c)
 zephyr_library_include_directories(src/BSP)
 zephyr_library_include_directories(src/Drivers)
+zephyr_library_include_directories(src/Include)
 target_sources(app PRIVATE
     src/BSP/UART.c;
     src/BSP/IO.c
