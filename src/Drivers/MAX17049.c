@@ -122,37 +122,21 @@ uint8_t max17049_getSOC(void)
     uint16_t raw = max17049_readRegister(MAX17049_REG_SOC);
     _lastSOC = raw;
     
-    return (uint8_t)((raw >> 8) & 0xFF);
+    /* SOC register format:
+     * Bits 15-8: Percentage value (0-200 representing 0-100%)
+     * Bits 7-0: 1/256th percent resolution
+     * Return: Actual percentage (0-100)
+     */
+    uint8_t soc_raw = (uint8_t)((raw >> 8) & 0xFF);
+    
+    /* Divide by 2 to convert 0-200 range to 0-100 range */
+    return (soc_raw / 2);
 }
 
 uint8_t max17049_getSOCPercentage(void)
 {
     /* SOC register returns percentage directly (0-100) */
     return max17049_getSOC();
-}
-
-/* ---- Temperature Measurement ---- */
-
-float max17049_getTemperature(void)
-{
-    uint8_t buffer[2];
-    
-    if(max17049_i2c_read(0x08, buffer, 2) != 0)
-        return 0.0f;
-    
-    /* Temperature Register Format:
-     * Byte 0 (MSB): Integer part (0-95°C, can be negative)
-     * Byte 1 (LSB): Fractional part (0.0-0.5°C resolution)
-     * 
-     * Bit 7 of MSB: Sign bit (1 = negative)
-     */
-    
-    int8_t temp_int = (int8_t)buffer[0];
-    uint8_t temp_frac = buffer[1] >> 7;  /* 0 or 1 (represents 0.0 or 0.5) */
-    
-    float temperature = (float)temp_int + (temp_frac * 0.5f);
-    
-    return temperature;
 }
 
 /* ---- Alert Configuration ---- */
@@ -184,17 +168,6 @@ void max17049_setSOCAlert(uint8_t soc_percent)
     max17049_writeRegister(MAX17049_REG_SALERT, alert_value);
 }
 
-void max17049_setTemperatureAlert(int8_t temp_celsius)
-{
-    /* TALERT Register: Temperature alert threshold
-     * Bit 15-8: Alert threshold (signed)
-     * Bit 7: Alert enable flag
-     */
-    
-    uint16_t alert_value = ((((uint16_t)temp_celsius) & 0xFF) << 8) | 0x0080;
-    max17049_writeRegister(MAX17049_REG_TALERT, alert_value);
-}
-
 /* ---- Alert Status ---- */
 
 uint16_t max17049_getStatus(void)
@@ -212,12 +185,6 @@ bool max17049_isSOCAlert(void)
 {
     uint16_t status = max17049_getStatus();
     return (status & 0x0002) != 0;
-}
-
-bool max17049_isTemperatureAlert(void)
-{
-    uint16_t status = max17049_getStatus();
-    return (status & 0x0004) != 0;
 }
 
 bool max17049_isBatteryLow(void)
@@ -291,15 +258,12 @@ bool max17049_isBatteryHealthy(void)
      */
     
     float voltage = max17049_getPackVoltage();
-    float temperature = max17049_getTemperature();
     
     bool voltage_ok = (voltage >= MAX17049_PACK_MIN_VOLTAGE) && 
                       (voltage <= MAX17049_PACK_MAX_VOLTAGE);
-    bool temp_ok = (temperature >= -10.0f) && (temperature <= 60.0f);
-    bool no_alerts = !max17049_isTemperatureAlert() && 
-                     !max17049_isVoltageAlert();
+    bool no_alerts = !max17049_isVoltageAlert();
     
-    return voltage_ok && temp_ok && no_alerts;
+    return voltage_ok && no_alerts;
 }
 
 uint8_t max17049_getHealthPercentage(void)
@@ -310,7 +274,6 @@ uint8_t max17049_getHealthPercentage(void)
     
     uint8_t soc = max17049_getSOCPercentage();
     float voltage = max17049_getPackVoltage();
-    float temperature = max17049_getTemperature();
     
     /* Start with SOC value */
     uint8_t health = soc;
@@ -332,7 +295,6 @@ void max17049_printStatus(void)
     printf("Voltage:     %.2fV\n", (double)max17049_getPackVoltage());
     printf("Cell Voltage: %.2fV\n", (double)max17049_getCellVoltage());
     printf("SOC:         %d%%\n", max17049_getSOCPercentage());
-    printf("Temperature: %.1f°C\n", (double)max17049_getTemperature());
     printf("Health:      %d%%\n", max17049_getHealthPercentage());
     printf("Status:      0x%04x\n", max17049_getStatus());
     printf("RCOMP:       0x%02x\n", max17049_getRCOMP());
@@ -343,7 +305,5 @@ void max17049_printStatus(void)
         printf("⚠️  VOLTAGE ALERT\n");
     if(max17049_isSOCAlert())
         printf("⚠️  SOC ALERT\n");
-    if(max17049_isTemperatureAlert())
-        printf("⚠️  TEMPERATURE ALERT\n");
     printf("===============================\n");
 }

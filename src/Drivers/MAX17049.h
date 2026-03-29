@@ -24,13 +24,13 @@
 
 /* ---- Register Addresses ---- */
 #define MAX17049_REG_VCELL   0x02   /* Cell voltage */
-#define MAX17049_REG_SOC     0x04   /* State of charge */
+#define MAX17049_REG_SOC     0x04   /* State of charge (REP) - Relative State of Charge */
 #define MAX17049_REG_MODE    0x06   /* Power-on reset and mode */
 #define MAX17049_REG_VERSION 0x08   /* Version info */
 #define MAX17049_REG_RCOMP   0x0C   /* Compensation register */
 #define MAX17049_REG_CMD     0xFE   /* Command register */
 
-/* ---- Extended Registers (16-bit) ---- */
+/* ---- Extended Registers (16-bit) - Note: These differ from main register map ---- */
 #define MAX17049_REG_STATUS       0x00   /* Status */
 #define MAX17049_REG_VALERT       0x01   /* Voltage alert threshold */
 #define MAX17049_REG_TALERT       0x02   /* Temperature alert threshold */
@@ -64,18 +64,13 @@ float max17049_getCellVoltage(void);  /* Average cell voltage */
 uint8_t max17049_getSOC(void);
 uint8_t max17049_getSOCPercentage(void);
 
-/* Temperature measurement (returns temperature in Celsius) */
-float max17049_getTemperature(void);
-
 /* Alert configuration and status */
 void max17049_setVoltageAlert(float voltage);
 void max17049_setSOCAlert(uint8_t soc_percent);
-void max17049_setTemperatureAlert(int8_t temp_celsius);
 
 uint16_t max17049_getStatus(void);
 bool max17049_isVoltageAlert(void);
 bool max17049_isSOCAlert(void);
-bool max17049_isTemperatureAlert(void);
 bool max17049_isBatteryLow(void);
 bool max17049_isBatteryHealthy(void);
 uint8_t max17049_getHealthPercentage(void);

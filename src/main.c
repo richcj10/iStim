@@ -286,18 +286,17 @@ void Control_task_thread(void* pvParameter)
         /* ---- Battery Voltage Reporting (Every 2 seconds) ---- */
         if((currentMs - lastBatteryUpdateMs) >= 2000)
         {
-                         lastBatteryUpdateMs = currentMs;
+            lastBatteryUpdateMs = currentMs;
             float batteryVoltage = max17049_getPackVoltage();
             uint8_t batterySOC = max17049_getSOCPercentage();
-            float batteryTemp = max17049_getTemperature();
             
-            printf("[BATT] Voltage: %.2fV | SOC: %d%% | Temp: %.1f°C\n", 
-                   (double)batteryVoltage, batterySOC, (double)batteryTemp);
+            printf("[BATT] Voltage: %.2fV | SOC: %d%%\n", 
+                   (double)batteryVoltage, batterySOC);
             
             // Update display with battery info 
             char batt_str[64];
-            snprintf(batt_str, sizeof(batt_str), "Batt: %.2fV (%d%%) T:%.0fC BL:%d%%", 
-                     (double)batteryVoltage, batterySOC, (double)batteryTemp, backlightBrightness);
+            snprintf(batt_str, sizeof(batt_str), "Batt: %.2fV (%d%%) BL:%d%%", 
+                     (double)batteryVoltage, batterySOC, backlightBrightness);
             dt010atft_set_text_color(DT010ATFT_COLOR_YELLOW, DT010ATFT_COLOR_BLACK);
             dt010atft_write_text(0, 200, batt_str); 
         }
@@ -383,7 +382,6 @@ void EventHandlingThread(void* pvParameters)
         //     
         //     float voltage = max17049_getPackVoltage();
         //     uint8_t soc = max17049_getSOCPercentage();
-        //     float temp = max17049_getTemperature();
         //     
         //     /* Health monitoring */
         //     if(max17049_isBatteryLow())
