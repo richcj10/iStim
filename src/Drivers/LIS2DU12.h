@@ -5,14 +5,22 @@
 
 // ---- Register map (subset) ----
 #define LIS2DU12_REG_CTRL1 0x10
+#define LIS2DU12_REG_CTRL2 0x11
+#define LIS2DU12_REG_CTRL3 0x12
 #define LIS2DU12_REG_CTRL4 0x13
 #define LIS2DU12_REG_CTRL5 0x14
+#define LIS2DU12_REG_INT1_DUR 0x15  /* INT1 duration counter */
+#define LIS2DU12_REG_INT2_DUR 0x16  /* INT2 duration counter */
 #define LIS2DU12_REG_OUT_X_L 0x28
 #define LIS2DU12_REG_OUT_X_H 0x29
 #define LIS2DU12_REG_OUT_Y_L 0x2A
 #define LIS2DU12_REG_OUT_Y_H 0x2B
 #define LIS2DU12_REG_OUT_Z_L 0x2C
 #define LIS2DU12_REG_OUT_Z_H 0x2D
+#define LIS2DU12_REG_INT1_CTRL 0x19  /* INT1 control */
+#define LIS2DU12_REG_INT2_CTRL 0x1A  /* INT2 control */
+#define LIS2DU12_REG_INT1_THS 0x1B   /* INT1 threshold */
+#define LIS2DU12_REG_INT2_THS 0x1C   /* INT2 threshold */
 #define LIS2DU12_REG_WHO_AM_I 0x43
 
 
@@ -68,8 +76,20 @@ LIS2DU12_BW_ODR_8 = 2, // ODR/8 (ODR >= 50 Hz)
 LIS2DU12_BW_ODR_16 = 3, // ODR/16 (ODR >= 50 Hz)
 } lis2du12_bw_t;
 
+// ---- INT1/INT2 Control Bit Definitions ----
+#define LIS2DU12_INT_AOI_BIT 7       /* AND/OR (0=OR for motion, 1=AND) */
+#define LIS2DU12_INT_6D_BIT 6        /* 6-direction position (0=motion detection) */
+#define LIS2DU12_INT_ZHIE_BIT 5      /* Z high event enable */
+#define LIS2DU12_INT_ZLIE_BIT 4      /* Z low event enable */
+#define LIS2DU12_INT_YHIE_BIT 3      /* Y high event enable */
+#define LIS2DU12_INT_YLIE_BIT 2      /* Y low event enable */
+#define LIS2DU12_INT_XHIE_BIT 1      /* X high event enable */
+#define LIS2DU12_INT_XLIE_BIT 0      /* X low event enable */
+
 void InitAcc();
 int lis2du12_config(lis2du12_odr_t odr, lis2du12_bw_t bw, lis2du12_fs_t fs);
 int lis2du12_read_xyz_mg(lis2du12_fs_t fs, float *x_mg, float *y_mg, float *z_mg);
+int lis2du12_enable_motion_interrupt(uint8_t threshold_mg, uint8_t duration_ms);
+int lis2du12_read_int1_status(uint8_t *status);
 
 #endif // LIS2DU12_H

@@ -1,12 +1,15 @@
 #ifndef STUSB4500_H
 #define STUSB4500_H
 
+#include <stdint.h>
+#include <stdbool.h>
+
 /* Default 7-bit I2C address */
 #ifndef STUSB4500_I2C_ADDR
 #define STUSB4500_I2C_ADDR 0x2B
 #endif
 
-/* ---- Key registers (subset) ---- */
+/* ---- Key registers ---- */
 /* Alerts & masks */
 #define STUSB_REG_ALERT_STATUS_1        0x0B
 #define STUSB_REG_ALERT_STATUS_1_MASK   0x0C
@@ -33,24 +36,23 @@
 #define STUSB_SOFT_RESET_MSG            0x0D
 
 /* DPM / PDO controls */
-#define STUSB_REG_DPM_PDO_NUMB          0x70   /* number of valid sink PDOs (1..3) */
+#define STUSB_REG_DPM_PDO_NUMB          0x70
 
 /* Sink PDO registers (each 32-bit, little-endian) */
-#define STUSB_REG_SNK_PDO1              0x85   /* 0x85..0x88 */
-#define STUSB_REG_SNK_PDO2              0x89   /* 0x89..0x8C */
-#define STUSB_REG_SNK_PDO3              0x8D   /* 0x8D..0x90 */
+#define STUSB_REG_SNK_PDO1              0x85
+#define STUSB_REG_SNK_PDO2              0x89
+#define STUSB_REG_SNK_PDO3              0x8D
 
 /* RDO status (active contract readback) */
-#define STUSB_REG_RDO_STATUS0           0x91   /* ..0x94 */
+#define STUSB_REG_RDO_STATUS0           0x91
 
-/* Devicve ID */
-#define STUSB_REG_DEVICE_ID             0x2F   /* ..BLOCK Base + 0x2F */
+/* Device ID */
+#define STUSB_REG_DEVICE_ID             0x2F
 #define STUSB_DEVICE_ID                 0x25
 
 /* FTP / NVM control */
 #define FTP_CUST_PASSWORD_REG           0x95
 #define FTP_CUST_PASSWORD               0x47
-
 
 #define FTP_CTRL_0             0x96
 #define FTP_CUST_PWR           0x80 
@@ -78,26 +80,57 @@
 #define SECTOR_3               0x08
 #define SECTOR_4               0x10
 
-#define MAX_CURRENT 5.0 //5A max current for PDOs
+/* ---- Public API Functions ---- */
+uint8_t stusb4500_begin(uint8_t deviceAddress);
+void stusb4500_read(void);
+void stusb4500_write(uint8_t defaultVals);
 
+/* PDO voltage and current configuration */
+void stusb4500_setVoltage(uint8_t pdo_numb, float voltage);
+void stusb4500_setCurrent(uint8_t pdo_numb, float current);
+float stusb4500_getVoltage(uint8_t pdo_numb);
+float stusb4500_getCurrent(uint8_t pdo_numb);
 
-void InitstUSB4500();
-void STUSB450Debug();
-void STUSB4500Config();
+/* Voltage limit protection */
+void stusb4500_setLowerVoltageLimit(uint8_t pdo_numb, uint8_t value);
+void stusb4500_setUpperVoltageLimit(uint8_t pdo_numb, uint8_t value);
+uint8_t stusb4500_getLowerVoltageLimit(uint8_t pdo_numb);
+uint8_t stusb4500_getUpperVoltageLimit(uint8_t pdo_numb);
 
-/*internal functions*/
-void stusb4500_setLowerVoltageLimit(char pdo_numb, char value);
-void stusb4500_setUpperVoltageLimit(char pdo_numb, char value);
-long stusb4500_readPDO(char pdo_numb);
-void stusb4500_writePDO(char pdo_numb, long pdoData);
-
-void stusb4500_setVoltage(char pdo_numb, float voltage);
-void stusb4500_setCurrent(char pdo_numb, double current);
-float stusb4500_getVoltage(char pdo_numb);
-float stusb4500_getCurrent(char pdo_numb);
+/* Flexible current limit */
 void stusb4500_setFlexCurrent(float value);
+float stusb4500_getFlexCurrent(void);
 
-void stusb4500setPdoNumber(char value);
+/* PDO configuration */
+void stusb4500_setPdoNumber(uint8_t value);
+uint8_t stusb4500_getPdoNumber(void);
+
+/* Power capabilities */
+void stusb4500_setExternalPower(uint8_t value);
+uint8_t stusb4500_getExternalPower(void);
+
+void stusb4500_setUsbCommCapable(uint8_t value);
+uint8_t stusb4500_getUsbCommCapable(void);
+
+void stusb4500_setConfigOkGpio(uint8_t value);
+uint8_t stusb4500_getConfigOkGpio(void);
+
+void stusb4500_setGpioCtrl(uint8_t value);
+uint8_t stusb4500_getGpioCtrl(void);
+
+void stusb4500_setPowerAbove5vOnly(uint8_t value);
+uint8_t stusb4500_getPowerAbove5vOnly(void);
+
+void stusb4500_setReqSrcCurrent(uint8_t value);
+uint8_t stusb4500_getReqSrcCurrent(void);
+
+/* System control */
+void stusb4500_softReset(void);
+
+/* Legacy wrapper functions for backwards compatibility */
+void InitstUSB4500(void);
+void STUSB4500Config(void);
+void STUSB450Debug(void);
 void stusb4500_setUsbCommCapable(char value);
 void stusb4500_setPowerAbove5vOnly(char value);
 void stusb4500_write(char defaultVals);

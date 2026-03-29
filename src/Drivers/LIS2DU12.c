@@ -9,12 +9,16 @@ void InitAcc(){
     char data[2];
     i2c_read_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_WHO_AM_I, data, 1); // WHO_AM_I register
     if(data[0] == LIS2DU12_WHOAMI_VAL){
-        printf("LIS2DU12 Detected!\n");
-        lis2du12_config(LIS2DU12_ODR_100, LIS2DU12_BW_ODR_2, LIS2DU12_FS_2G);
+        printf("[OK] LIS2DU12 Detected\n");
+        /* Configure for maximum sensitivity: 800 Hz ODR, minimal bandwidth filter, 2G range */
+        lis2du12_config(LIS2DU12_ODR_800, LIS2DU12_BW_ODR_16, LIS2DU12_FS_2G);
+        printf("[OK] LIS2DU12 configured: 800Hz ODR, 2G range, max sensitivity\n");
+        
+        /* Enable motion interrupt with low threshold (50mg) for high sensitivity */
+        lis2du12_enable_motion_interrupt(50, 5);
+        printf("[OK] Motion interrupt enabled: 50mg threshold\n");
     } else {
-        printf("No LIS2DU12 Detected!\n");
-        printf("Data: %02x\n", data[0]);
-        //lis2du12_config(LIS2DU12_ODR_100, LIS2DU12_BW_ODR_2, LIS2DU12_FS_2G);
+        printf("[ERROR] LIS2DU12 not detected (expected 0x45, got 0x%02x)\n", data[0]);
     }
 }
 
@@ -78,4 +82,48 @@ float lis2du12_mg_per_lsb(lis2du12_fs_t fs){
         case LIS2DU12_FS_16G: return 7.808f;
         default: return 0.976f;
     }
+}
+
+/**
+ * Enable motion detection interrupt on INT1
+ * @param threshold_mg Motion threshold in mg (0-127 maps to LSB counts)
+ * @param duration_ms Minimum duration for event to trigger (sample-count dependent)
+ * @return 0 on success, negative on error
+ */
+int lis2du12_enable_motion_interrupt(uint8_t threshold_mg, uint8_t duration_ms)
+{
+    int ret;
+    char ctrl_val;
+    char ths_val;
+    char dur_val;
+    
+    /* INT1_CTRL: Enable X, Y, Z motion detection (low+high events, OR logic) */
+    /* Bit 7=0 (OR logic), Bit 6=0 (6D disabled), Bits 5-0 enable all axes */
+    ctrl_val = (1 << 5) | (1 << 4) | (1 << 3) | (1 << 2) | (1 << 1) | (1 << 0);  /* ZHIE | ZLIE | YHIE | YLIE | XHIE | XLIE */
+    ret = i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_INT1_CTRL, ctrl_val, 1);
+    if(ret) return ret;
+    
+    /* INT1_THS: Motion threshold in LSBs (1 LSB = ~1mg for 2G range) */
+    ths_val = threshold_mg & 0x7F;  /* 7 bits for threshold */
+    ret = i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_INT1_THS, ths_val, 1);
+    if(ret) return ret;
+    
+    /* INT1_DUR: Minimum duration (1 count = 1/ODR, e.g. 12.5ms at 80Hz) */
+    dur_val = duration_ms & 0x7F;
+    ret = i2c_write_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_INT1_DUR, dur_val, 1);
+    
+    return ret;
+}
+
+/**
+ * Read INT1 status to check if motion event occurred
+ * @param status Pointer to 8-bit status register
+ * @return 0 on success, negative on error
+ */
+int lis2du12_read_int1_status(uint8_t *status)
+{
+    char sta_val = 0;
+    int ret = i2c_read_reg8(LIS2DU12_I2C_ADDR, LIS2DU12_REG_INT1_CTRL, &sta_val, 1);
+    *status = (uint8_t)sta_val;
+    return ret;
 }
