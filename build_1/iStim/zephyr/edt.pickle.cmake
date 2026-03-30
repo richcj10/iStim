@@ -1016,7 +1016,7 @@ set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_REG|/pin-controller/qd
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_REG|/pin-controller/qdec0_default|ADDR" "")
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_REG|/pin-controller/qdec0_default|SIZE" "")
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_NODE|/pin-controller/qdec0_default/group1" TRUE)
-set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_PROP|/pin-controller/qdec0_default/group1|psels" "436207617;452984859;")
+set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_PROP|/pin-controller/qdec0_default/group1|psels" "436207617;452984837;")
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_PROP|/pin-controller/qdec0_default/group1|nordic,drive-mode" "0")
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_PROP|/pin-controller/qdec0_default/group1|nordic,invert" "False")
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_PROP|/pin-controller/qdec0_default/group1|bias-disable" "False")

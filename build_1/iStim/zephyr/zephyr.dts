@@ -733,7 +733,7 @@
 			/* node '/pin-controller/qdec0_default/group1' defined in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:32 */
 			group1 {
 				psels = < 0x1a000001 >,
-				        < 0x1b00001b >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:33 */
+				        < 0x1b000005 >; /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:33 */
 				bias-pull-up;           /* in ..\..\Repo\Nrf52\iStim\boards\NA\iStim\iStim-pinctrl.dtsi:35 */
 			};
 		};

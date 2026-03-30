@@ -92,7 +92,7 @@ int main(void)
     // /* ---- BSP Initialization ---- */
     // printf("[INIT] Initializing I/O...\n");
     InitIO();
-    WriteDisplayCS(1);
+    InitEncoder();
     
     //printf("[INIT] Initializing UART...\n");
     SetupUart();
@@ -103,7 +103,6 @@ int main(void)
     printf("[INIT] Initializing I2C...\n");
     InitI2C();
     i2c_scan_bus();
-    WriteDisplayCS(0);
     
     printf("[INIT] Initializing SPI...\n");
     InitSPI();
@@ -111,10 +110,10 @@ int main(void)
     printf("[INIT] Initializing Accelerometer...\n");
     InitAcc();
     
-    printf("[INIT] Registering motion interrupt...\n");
-    RegisterAccelInterrupt(accel_motion_callback, NULL);
-    EnableAccelInterrupt();
-    printf("[OK] Motion interrupt enabled\n");
+    //printf("[INIT] Registering motion interrupt...\n");
+    //RegisterAccelInterrupt(accel_motion_callback, NULL);
+    //EnableAccelInterrupt();
+    //printf("[OK] Motion interrupt enabled\n");
     WriteDisplayCS(1);
     /* ---- Power Delivery Setup ---- */
     printf("[INIT] Initializing USB PD (STUSB4500)...\n");
@@ -229,19 +228,19 @@ void Control_task_thread(void* pvParameter)
     { 
         uint32_t currentMs = k_uptime_get();  /* Get current system time in ms */
         
+        EncoderService();
         // /* ---- Encoder Service ---- */
         // EncoderService();
 
         // /* ---- Accelerometer Reading ---- */
         float x, y, z;
-        lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
         
         /* Print accelerometer values every 1 second */
         if((currentMs - lastAccelPrintMs) >= 1000)
         {
             lastAccelPrintMs = currentMs;
-            printf("[ACCEL] X:%+7.2f  Y:%+7.2f  Z:%+7.2f  mg\n", (double)x, (double)y, (double)z);
-            fflush(stdout);
+            lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
+            printf("Accel: %0.2f %0.2f %0.2f mg\n", x, y, z);
         }
 
         // /* ---- Trigger Button (Stimulation) ---- */

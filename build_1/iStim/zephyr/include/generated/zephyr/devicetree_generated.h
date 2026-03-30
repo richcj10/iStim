@@ -3280,11 +3280,11 @@
 #define DT_N_S_pin_controller_S_qdec0_default_S_group1_PINCTRL_NUM 0
 
 /* Generic property macros: */
-#define DT_N_S_pin_controller_S_qdec0_default_S_group1_P_psels {436207617 /* 0x1a000001 */, 452984859 /* 0x1b00001b */}
+#define DT_N_S_pin_controller_S_qdec0_default_S_group1_P_psels {436207617 /* 0x1a000001 */, 452984837 /* 0x1b000005 */}
 #define DT_N_S_pin_controller_S_qdec0_default_S_group1_P_psels_IDX_0_EXISTS 1
 #define DT_N_S_pin_controller_S_qdec0_default_S_group1_P_psels_IDX_0 436207617
 #define DT_N_S_pin_controller_S_qdec0_default_S_group1_P_psels_IDX_1_EXISTS 1
-#define DT_N_S_pin_controller_S_qdec0_default_S_group1_P_psels_IDX_1 452984859
+#define DT_N_S_pin_controller_S_qdec0_default_S_group1_P_psels_IDX_1 452984837
 #define DT_N_S_pin_controller_S_qdec0_default_S_group1_P_psels_FOREACH_PROP_ELEM(fn) fn(DT_N_S_pin_controller_S_qdec0_default_S_group1, psels, 0) \
 	fn(DT_N_S_pin_controller_S_qdec0_default_S_group1, psels, 1)
 #define DT_N_S_pin_controller_S_qdec0_default_S_group1_P_psels_FOREACH_PROP_ELEM_SEP(fn, sep) fn(DT_N_S_pin_controller_S_qdec0_default_S_group1, psels, 0) DT_DEBRACKET_INTERNAL sep \

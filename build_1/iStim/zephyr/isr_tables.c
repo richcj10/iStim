@@ -58,25 +58,25 @@ uintptr_t __irq_vector_table _irq_vector_table[48] = {
 	((uintptr_t)&_isr_wrapper),
 };
 struct _isr_table_entry __sw_isr_table _sw_isr_table[48] = {
-	{(const void *)0x8dc1, (ISR)0x113bd}, /* 0 */
+	{(const void *)0x8c95, (ISR)0x111ad}, /* 0 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 1 */
-	{(const void *)0x1352c, (ISR)0x10d1b}, /* 2 */
-	{(const void *)0xa58d, (ISR)0x113bd}, /* 3 */
-	{(const void *)0x9df5, (ISR)0x113bd}, /* 4 */
+	{(const void *)0x1331c, (ISR)0x10b0b}, /* 2 */
+	{(const void *)0xa461, (ISR)0x111ad}, /* 3 */
+	{(const void *)0x9cc9, (ISR)0x111ad}, /* 4 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 5 */
-	{(const void *)0x953d, (ISR)0x113bd}, /* 6 */
+	{(const void *)0x9411, (ISR)0x111ad}, /* 6 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 7 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 8 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 9 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 10 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 11 */
-	{(const void *)0x135ac, (ISR)0x76b1}, /* 12 */
+	{(const void *)0x1339c, (ISR)0x7585}, /* 12 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 13 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 14 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 15 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 16 */
-	{(const void *)0x0, (ISR)0x8935}, /* 17 */
-	{(const void *)0x984d, (ISR)0x113bd}, /* 18 */
+	{(const void *)0x0, (ISR)0x8809}, /* 17 */
+	{(const void *)0x9721, (ISR)0x111ad}, /* 18 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 19 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 20 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 21 */
@@ -86,7 +86,7 @@ struct _isr_table_entry __sw_isr_table _sw_isr_table[48] = {
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 25 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 26 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 27 */
-	{(const void *)0x977d, (ISR)0x113bd}, /* 28 */
+	{(const void *)0x9651, (ISR)0x111ad}, /* 28 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 29 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 30 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 31 */

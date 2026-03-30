@@ -15,22 +15,31 @@ void InitI2C(){
     }
 }
 
-/* --- 8-bit register: burst read --- */
-int i2c_read_reg8(int addr, char reg, char *buf, char len){
-    /* Write the register pointer, then read 'len' bytes */
+int i2c_read_reg8(uint16_t addr, uint8_t reg, uint8_t *buf, uint8_t len)
+{
+    if ((buf == NULL) || (len == 0U)) {
+        return -EINVAL;
+    }
+
     return i2c_write_read(i2c_dev, addr, &reg, 1, buf, len);
 }
 
-/* --- 8-bit register: burst write --- */
-int i2c_write_reg8(int addr, char reg, const char *buf, char len){
-    /* Compose [reg | payload...] into one buffer for a single write */
+int i2c_write_reg8(uint16_t addr, uint8_t reg, const uint8_t *buf, uint8_t len)
+{
     uint8_t tmp[1 + 32];
-    if (len > 32) {
-        return -ENOMEM; /* keep tmp small for demo */
+
+    if ((buf == NULL) || (len == 0U)) {
+        return -EINVAL;
     }
+
+    if (len > 32U) {
+        return -ENOMEM;
+    }
+
     tmp[0] = reg;
     memcpy(&tmp[1], buf, len);
-    return i2c_write(i2c_dev, tmp, 1 + len, addr);
+
+    return i2c_write(i2c_dev, tmp, (uint32_t)(1U + len), addr);
 }
 
 /* --- 16-bit register: burst read (big-endian reg pointer: high,low) --- */

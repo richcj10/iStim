@@ -766,7 +766,7 @@
     qdec0_default: qdec0_default {
         group1 {
             psels = <((((((0) * 32U) + (1)) & 0x1FFU) << 0U) | ((26U & 0xFFU) << 24U))>,
-                    <((((((0) * 32U) + (27)) & 0x1FFU) << 0U) | ((27U & 0xFFU) << 24U))>;
+                    <((((((0) * 32U) + (5)) & 0x1FFU) << 0U) | ((27U & 0xFFU) << 24U))>;
             bias-pull-up;
         };
     };
