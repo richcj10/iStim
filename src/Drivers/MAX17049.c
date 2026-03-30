@@ -282,9 +282,9 @@ uint8_t max17049_getHealthPercentage(void)
     if(voltage < MAX17049_PACK_MAX_VOLTAGE - 1.0f)
         health = (health * 90) / 100;
     
-    /* Penalize for temperature extremes */
-    if(temperature < 0.0f || temperature > 50.0f)
-        health = (health * 80) / 100;
+/* Penalize for temperature extremes  -- - Not implemented since temperature measurement is not available in this driver */
+/*     if(temperature < 0.0f || temperature > 50.0f)
+        health = (health * 80) / 100; */
     
     return health;
 }

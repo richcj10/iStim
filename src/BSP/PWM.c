@@ -15,8 +15,8 @@ static const struct device *pwm0_dev;
 #define PWM0_CH_BUTTON_BL2  2   // Button BL2 on PWM0 channel 2 (P1.01)
 
 // PWM Parameters
-#define PWM_FREQ_HZ           20000  // 20 kHz (reduces flicker, efficient)
-#define PWM_PERIOD_US         (1000000 / PWM_FREQ_HZ)  // 50 microseconds
+#define PWM_FREQ_HZ           1000  // 1 kHz
+#define PWM_PERIOD_US         (1000000 / PWM_FREQ_HZ)  // 1000 microseconds
 
 // PWM state tracking
 static uint8_t pwm_brightness[PWM_CHANNEL_COUNT] = {100, 100, 100};

@@ -52,8 +52,13 @@ int maxAmplitude = 100;
 
 bool triggerState = false;
 
+/* ---- Init Gate: threads wait until main() finishes init ---- */
+static volatile bool initComplete = false;
+
 /* ---- Backlight Control ---- */
 static uint8_t backlightBrightness = 50;  /* 0-100% */
+static uint8_t buttonBL1Brightness = 100;  /* 0-100% for Button BL1 */
+static uint8_t buttonBL2Brightness = 100;  /* 0-100% for Button BL2 */
 static uint32_t lastBatteryUpdateMs = 0;
 static uint32_t lastStatusUpdateMs = 0;
 
@@ -97,6 +102,7 @@ int main(void)
     
     printf("[INIT] Initializing I2C...\n");
     InitI2C();
+    i2c_scan_bus();
     WriteDisplayCS(0);
     
     printf("[INIT] Initializing SPI...\n");
@@ -179,10 +185,16 @@ int main(void)
     printf("[INIT] Initializing Backlight PWM...\n");
     InitPWM();
     SetBacklightBrightness(backlightBrightness);
+    SetButtonBL1Brightness(buttonBL1Brightness);
+    SetButtonBL2Brightness(buttonBL2Brightness);
+    printf("[OK] Button breathing effect enabled\n");
 
     printf("[OK] iStim v2 Ready - entering main loop\n");
     printf("=======================\n\n");
     fflush(stdout);
+
+    /* Signal threads that initialization is complete */
+    initComplete = true;
 
     // Keep main alive - threads continue running
     printf("[MAIN] About to enter main loop\n");
@@ -202,11 +214,13 @@ int main(void)
 // into first task functioin
 void Control_task_thread(void* pvParameter)
 {
+    /* Wait for main() init to complete */
+    while(!initComplete) { k_msleep(10); }
+
     static bool previousTriggerState = false;
     static bool previousSW1State = false;
     static bool previousSW2State = false;
-    static uint32_t pwmFadeCounter = 0;
-    static int8_t fadingDirection = 1;  /* 1 = increasing, -1 = decreasing */
+    static uint32_t lastAccelPrintMs = 0;  /* Last accelerometer print timestamp */
     
     printf("[THREAD] Control task started\n");
     fflush(stdout);
@@ -214,8 +228,6 @@ void Control_task_thread(void* pvParameter)
     while (true)
     { 
         uint32_t currentMs = k_uptime_get();  /* Get current system time in ms */
-        printf("[THREAD] Control task loop iteration\n");
-        fflush(stdout);
         
         // /* ---- Encoder Service ---- */
         // EncoderService();
@@ -223,6 +235,14 @@ void Control_task_thread(void* pvParameter)
         // /* ---- Accelerometer Reading ---- */
         float x, y, z;
         lis2du12_read_xyz_mg(LIS2DU12_FS_2G, &x, &y, &z);
+        
+        /* Print accelerometer values every 1 second */
+        if((currentMs - lastAccelPrintMs) >= 1000)
+        {
+            lastAccelPrintMs = currentMs;
+            printf("[ACCEL] X:%+7.2f  Y:%+7.2f  Z:%+7.2f  mg\n", (double)x, (double)y, (double)z);
+            fflush(stdout);
+        }
 
         // /* ---- Trigger Button (Stimulation) ---- */
         bool triggerPressed = ReadTrigger();
@@ -262,26 +282,9 @@ void Control_task_thread(void* pvParameter)
         }
         previousSW2State = sw2Pressed;
 
-        /* ---- PWM Backlight Fading (Autonomous) ---- */
-        pwmFadeCounter++;
-        if(pwmFadeCounter >= 50)  /* Fade every 50 cycles (~25ms at 500ms sleep) */
-        {
-            pwmFadeCounter = 0;
-            backlightBrightness += fadingDirection * 5;
-            
-            if(backlightBrightness >= 100)
-            {
-                backlightBrightness = 100;
-                fadingDirection = -1;  /* Start decreasing */
-            }
-            else if(backlightBrightness <= 10)
-            {
-                backlightBrightness = 10;
-                fadingDirection = 1;   /* Start increasing */
-            }
-            
-            SetBacklightBrightness(backlightBrightness);
-        }
+        /* ---- PWM Backlight (Static - No Breathing) ---- */
+        /* Display backlight remains at constant brightness */
+        /* Button breathing is now handled in separate breathing_task_thread */
 
         /* ---- Battery Voltage Reporting (Every 2 seconds) ---- */
         if((currentMs - lastBatteryUpdateMs) >= 2000)
@@ -330,6 +333,9 @@ void Control_task_thread(void* pvParameter)
 
 void EventHandlingThread(void* pvParameters)
 {
+    /* Wait for main() init to complete */
+    while(!initComplete) { k_msleep(10); }
+
     printf("[THREAD] Event handling thread started\n");
     fflush(stdout);
     
@@ -435,6 +441,49 @@ void stimProbe_task_thread(void* pvParameter)
 
 }
 
+/**
+ * Breathing Light Task - Runs every 100ms for smooth symmetric breathing
+ * Apple-style 180° out-of-phase LED pulsing
+ */
+void breathing_task_thread(void* pvParameter)
+{
+    /* Wait for main() init to complete */
+    while(!initComplete) { k_msleep(10); }
+
+    static int8_t fadingDirection = 1;  /* 1 = increasing, -1 = decreasing */
+    
+    printf("[THREAD] Breathing task started\n");
+    fflush(stdout);
+    
+    while (true)
+    {
+        /* Update button brightness every 100ms for smooth symmetric ramp */
+        buttonBL1Brightness += fadingDirection * 2;  /* 2 units per 100ms = 50 steps for full ramp */
+        
+        /* Clamp BL1 before calculating BL2 */
+        if(buttonBL1Brightness >= 100)
+        {
+            buttonBL1Brightness = 100;
+            fadingDirection = -1;  /* Start decreasing to 0 */
+        }
+        else if(buttonBL1Brightness <= 0)
+        {
+            buttonBL1Brightness = 0;
+            fadingDirection = 1;   /* Start increasing back to 100 */
+        }
+        
+        /* BL2 is 180° out of phase with BL1 */
+        buttonBL2Brightness = 100 - buttonBL1Brightness;
+        
+        /* Update PWM outputs */
+        SetButtonBL1Brightness(buttonBL1Brightness);
+        SetButtonBL2Brightness(buttonBL2Brightness);
+        
+        /* Sleep 100ms for consistent timing */
+        k_msleep(100);
+    }
+}
+
 K_THREAD_DEFINE(control_tid, 2048, Control_task_thread, NULL, NULL, NULL, 2, 0, 0);
-//K_THREAD_DEFINE(stimProbe_tid, 1024, stimProbe_task_thread, NULL, NULL, NULL, 3, 0, 0);
-//K_THREAD_DEFINE(event_tid, 2048, EventHandlingThread, NULL, NULL, NULL, 4, 0, 0);
+K_THREAD_DEFINE(breathing_tid, 1024, breathing_task_thread, NULL, NULL, NULL, 3, 0, 0);
+K_THREAD_DEFINE(event_tid, 2048, EventHandlingThread, NULL, NULL, NULL, 4, 0, 0);
